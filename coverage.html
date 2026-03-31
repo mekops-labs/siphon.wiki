@@ -1,0 +1,3170 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>siphon: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/mekops-labs/siphon/cmd/siphon/main.go (39.3%)</option>
+				
+				<option value="file1">github.com/mekops-labs/siphon/internal/config/config.go (90.0%)</option>
+				
+				<option value="file2">github.com/mekops-labs/siphon/internal/utils/utils.go (100.0%)</option>
+				
+				<option value="file3">github.com/mekops-labs/siphon/pkg/bus/bus.go (100.0%)</option>
+				
+				<option value="file4">github.com/mekops-labs/siphon/pkg/collector/collector.go (100.0%)</option>
+				
+				<option value="file5">github.com/mekops-labs/siphon/pkg/collector/file/file.go (88.2%)</option>
+				
+				<option value="file6">github.com/mekops-labs/siphon/pkg/collector/hass/hass.go (59.6%)</option>
+				
+				<option value="file7">github.com/mekops-labs/siphon/pkg/collector/mqtt/mqtt.go (57.1%)</option>
+				
+				<option value="file8">github.com/mekops-labs/siphon/pkg/collector/rest/rest.go (84.6%)</option>
+				
+				<option value="file9">github.com/mekops-labs/siphon/pkg/collector/shell/shell.go (85.7%)</option>
+				
+				<option value="file10">github.com/mekops-labs/siphon/pkg/collector/webhook/webhook.go (55.9%)</option>
+				
+				<option value="file11">github.com/mekops-labs/siphon/pkg/editor/editor.go (85.4%)</option>
+				
+				<option value="file12">github.com/mekops-labs/siphon/pkg/editor/status.go (100.0%)</option>
+				
+				<option value="file13">github.com/mekops-labs/siphon/pkg/parser/jsonpath/jsonpath.go (92.3%)</option>
+				
+				<option value="file14">github.com/mekops-labs/siphon/pkg/parser/parser.go (100.0%)</option>
+				
+				<option value="file15">github.com/mekops-labs/siphon/pkg/parser/regex/regex.go (93.8%)</option>
+				
+				<option value="file16">github.com/mekops-labs/siphon/pkg/pipeline/pipeline.go (93.6%)</option>
+				
+				<option value="file17">github.com/mekops-labs/siphon/pkg/sink/bus/bus.go (80.0%)</option>
+				
+				<option value="file18">github.com/mekops-labs/siphon/pkg/sink/gotify/gotify.go (86.0%)</option>
+				
+				<option value="file19">github.com/mekops-labs/siphon/pkg/sink/hass/hass.go (34.4%)</option>
+				
+				<option value="file20">github.com/mekops-labs/siphon/pkg/sink/iotplotter/iotplotter.go (76.0%)</option>
+				
+				<option value="file21">github.com/mekops-labs/siphon/pkg/sink/mqtt/mqtt.go (75.6%)</option>
+				
+				<option value="file22">github.com/mekops-labs/siphon/pkg/sink/ntfy/ntfy.go (84.1%)</option>
+				
+				<option value="file23">github.com/mekops-labs/siphon/pkg/sink/sink.go (100.0%)</option>
+				
+				<option value="file24">github.com/mekops-labs/siphon/pkg/sink/stdout/stdout.go (80.0%)</option>
+				
+				<option value="file25">github.com/mekops-labs/siphon/pkg/sink/windy/windy.go (76.7%)</option>
+				
+				<option value="file26">github.com/mekops-labs/siphon/tools/genmodules/main.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import (
+        "context"
+        "flag"
+        "fmt"
+        "log"
+        "os"
+        "os/signal"
+        "syscall"
+
+        "github.com/mekops-labs/siphon/internal/config"
+        _ "github.com/mekops-labs/siphon/internal/modules"
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/collector"
+        "github.com/mekops-labs/siphon/pkg/editor"
+        "github.com/mekops-labs/siphon/pkg/pipeline"
+        "github.com/mekops-labs/siphon/pkg/sink"
+)
+
+var version = "unknown"
+
+func main() <span class="cov0" title="0">{
+        editorPort := flag.Int("editor-port", 0, "Enable the web-based config editor on this port (e.g. 8099)")
+        flag.Parse()
+
+        if flag.NArg() &lt; 1 </span><span class="cov0" title="0">{
+                log.Fatal("need config file path as argument! Usage: siphon [flags] &lt;config.yaml&gt;")
+        }</span>
+        <span class="cov0" title="0">configPath := flag.Arg(0)
+
+        log.Print("Starting Siphon v. ", version)
+
+        reload := make(chan struct{}, 1)
+        status := editor.NewStatus()
+
+        // The editor starts unconditionally and runs for the entire process lifetime.
+        // This ensures it stays reachable even when the engine fails due to config errors.
+        if *editorPort &gt; 0 </span><span class="cov0" title="0">{
+                go editor.Start(*editorPort, configPath, reload, status, version)
+        }</span>
+
+        <span class="cov0" title="0">sigs := make(chan os.Signal, 1)
+        signal.Notify(sigs, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+
+        cancel, stop := startEngine(configPath, status)
+
+        for </span><span class="cov0" title="0">{
+                select </span>{
+                case sig := &lt;-sigs:<span class="cov0" title="0">
+                        cancel()
+                        stop()
+                        if sig == syscall.SIGHUP </span><span class="cov0" title="0">{
+                                log.Print("SIGHUP received — reloading config...")
+                                cancel, stop = startEngine(configPath, status)
+                        }</span> else<span class="cov0" title="0"> {
+                                log.Print("Exiting application...")
+                                return
+                        }</span>
+
+                case &lt;-reload:<span class="cov0" title="0">
+                        log.Print("Config saved via editor — reloading engine...")
+                        cancel()
+                        stop()
+                        cancel, stop = startEngine(configPath, status)</span>
+                }
+        }
+}
+
+// buildCollectors initializes all collectors from the config. Unknown types are
+// skipped and a warning is appended; all other collectors are registered and returned.
+func buildCollectors(cfg *config.Config) (map[string]collector.Collector, []string) <span class="cov8" title="1">{
+        collectors := make(map[string]collector.Collector)
+        var warnings []string
+        for name, colCfg := range cfg.Collectors </span><span class="cov8" title="1">{
+                collectorInit, ok := collector.Registry[colCfg.Type]
+                if !ok </span><span class="cov8" title="1">{
+                        w := fmt.Sprintf("collector %q: unknown type %q", name, colCfg.Type)
+                        log.Print(w)
+                        warnings = append(warnings, w)
+                        continue</span>
+                }
+                <span class="cov8" title="1">c := collectorInit(colCfg.Params)
+                for alias, rawTopic := range colCfg.Topics </span><span class="cov8" title="1">{
+                        c.RegisterTopic(alias, rawTopic)
+                        log.Printf("Collector [%s] registered alias '%s' for '%s'", name, alias, rawTopic)
+                }</span>
+                <span class="cov8" title="1">collectors[name] = c</span>
+        }
+        <span class="cov8" title="1">return collectors, warnings</span>
+}
+
+// buildSinks initializes all sinks from the config. Unknown types and init errors
+// are skipped; a warning is appended for each failure.
+func buildSinks(cfg *config.Config, eventBus bus.Bus) (map[string]sink.Sink, []string) <span class="cov8" title="1">{
+        sinks := make(map[string]sink.Sink)
+        var warnings []string
+        for name, sinkCfg := range cfg.Sinks </span><span class="cov8" title="1">{
+                sinkInit, ok := sink.Registry[sinkCfg.Type]
+                if !ok </span><span class="cov8" title="1">{
+                        w := fmt.Sprintf("sink %q: unknown type %q", name, sinkCfg.Type)
+                        log.Print(w)
+                        warnings = append(warnings, w)
+                        continue</span>
+                }
+                <span class="cov8" title="1">s, err := sinkInit(sinkCfg.Params, eventBus)
+                if err != nil </span><span class="cov8" title="1">{
+                        w := fmt.Sprintf("sink %q: %v", name, err)
+                        log.Printf("can't initialize sink %s: %v", name, err)
+                        warnings = append(warnings, w)
+                        continue</span>
+                }
+                <span class="cov8" title="1">sinks[name] = s
+                log.Printf("added sink: %s, type: %s", name, sinkCfg.Type)</span>
+        }
+        <span class="cov8" title="1">return sinks, warnings</span>
+}
+
+// startEngine loads config and initializes all components. On config error it
+// records the failure in status and returns no-op functions, leaving the editor
+// unaffected and reachable for the user to fix the config.
+func startEngine(configPath string, status *editor.Status) (context.CancelFunc, func()) <span class="cov0" title="0">{
+        noop := func() </span>{<span class="cov0" title="0">}</span>
+
+        <span class="cov0" title="0">cfg, err := config.Load(configPath)
+        if err != nil </span><span class="cov0" title="0">{
+                msg := fmt.Sprintf("config error: %v", err)
+                log.Printf("Engine not started: %s", msg)
+                status.Set(false, msg)
+                return noop, noop
+        }</span>
+
+        <span class="cov0" title="0">eventBus := bus.NewMemoryBus()
+
+        collectors, collectorWarnings := buildCollectors(cfg)
+        sinks, sinkWarnings := buildSinks(cfg, eventBus)
+
+        var warnings []string
+        warnings = append(warnings, collectorWarnings...)
+        warnings = append(warnings, sinkWarnings...)
+
+        ctx, cancel := context.WithCancel(context.Background())
+
+        runner := pipeline.NewRunner(eventBus, sinks)
+        pipelineCount, pipelineWarnings := runner.Start(ctx, cfg.Pipelines)
+        warnings = append(warnings, pipelineWarnings...)
+
+        for _, c := range collectors </span><span class="cov0" title="0">{
+                go c.Start(eventBus)
+        }</span>
+
+        <span class="cov0" title="0">status.SetRunning(pipelineCount, len(collectors), len(sinks), warnings)
+        log.Print("Engine started successfully")
+
+        return cancel, func() </span><span class="cov0" title="0">{
+                runner.Close()
+                for _, c := range collectors </span><span class="cov0" title="0">{
+                        c.End()
+                }</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package config
+
+import (
+        "fmt"
+        "os"
+
+        "github.com/goccy/go-yaml"
+        "github.com/mekops-labs/siphon/internal/utils"
+)
+
+// Config is the root of the Siphon v2 configuration
+type Config struct {
+        Version    int                        `yaml:"version"`
+        Collectors map[string]CollectorConfig `yaml:"collectors"`
+        Sinks      map[string]SinkConfig      `yaml:"sinks"`
+        Pipelines  []PipelineConfig           `yaml:"pipelines"`
+}
+
+type CollectorConfig struct {
+        Type   string                 `yaml:"type"`
+        Topics map[string]string      `yaml:"topics"`
+        Params map[string]interface{} `yaml:"params"` // Generic params for module
+}
+
+type SinkConfig struct {
+        Type   string                 `yaml:"type"`
+        Params map[string]interface{} `yaml:"params"` // Generic params for module
+}
+
+// PipelineConfig defines the linear data flow
+type PipelineConfig struct {
+        Name     string `yaml:"name"`
+        BusMode  string `yaml:"bus_mode,omitempty"` // "volatile" or "durable"
+        Stateful bool   `yaml:"stateful,omitempty"`
+
+        Type     string   `yaml:"type,omitempty"` // "cron" or empty
+        Schedule string   `yaml:"schedule,omitempty"`
+        Topics   []string `yaml:"topics,omitempty"`
+
+        Parser    *ParserConfig       `yaml:"parser,omitempty"`
+        Transform []map[string]string `yaml:"transform,omitempty"`
+
+        Sinks []PipelineSinkConfig `yaml:"sinks"`
+}
+
+type ParserConfig struct {
+        Type string            `yaml:"type"`
+        Vars map[string]string `yaml:"vars"`
+}
+
+type PipelineSinkConfig struct {
+        Name   string `yaml:"name"`
+        Format string `yaml:"format"`
+        Spec   string `yaml:"spec"`
+}
+
+// Load reads the YAML file, expands ENV vars, and unmarshals it into the Config struct.
+func Load(path string) (*Config, error) <span class="cov8" title="1">{
+        raw, err := os.ReadFile(path)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("can't read config file: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">processedYaml := utils.ReplaceWithEnvVars(string(raw))
+
+        var cfg Config
+        if err := yaml.Unmarshal([]byte(processedYaml), &amp;cfg); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to parse yaml: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if cfg.Version != 2 </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("unsupported config version: %d (expected 2)", cfg.Version)
+        }</span>
+
+        <span class="cov8" title="1">return &amp;cfg, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package utils
+
+import (
+        "math/rand"
+        "os"
+        "regexp"
+        "strings"
+        "time"
+)
+
+const charset = "abcdefghijklmnopqrstuvwxyz" +
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+
+var seededRand *rand.Rand = rand.New(
+        rand.NewSource(time.Now().UnixNano()))
+
+func stringWithCharset(length int, charset string) string <span class="cov8" title="1">{
+        b := make([]byte, length)
+        for i := range b </span><span class="cov8" title="1">{
+                b[i] = charset[seededRand.Intn(len(charset))]
+        }</span>
+        <span class="cov8" title="1">return string(b)</span>
+}
+
+func RandomString(length int) string <span class="cov8" title="1">{
+        return stringWithCharset(length, charset)
+}</span>
+
+func ReplaceWithEnvVars(in string) string <span class="cov8" title="1">{
+        re := regexp.MustCompile(`%%[a-zA-Z][0-9a-zA-Z_]+%%`)
+        out := re.ReplaceAllStringFunc(in, func(s string) string </span><span class="cov8" title="1">{
+                s = os.Getenv(strings.Trim(s, "%"))
+                return s
+        }</span>)
+        <span class="cov8" title="1">return out</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package bus
+
+import (
+        "sync"
+        "time"
+)
+
+type DeliveryMode int
+
+const (
+        ModeVolatile DeliveryMode = iota
+        ModeDurable
+)
+
+// Event is the standard unit of data moving through Siphon
+type Event struct {
+        ID        uint64
+        Topic     string
+        Payload   []byte
+        Mode      DeliveryMode
+        Timestamp time.Time
+
+        Ack  func()
+        Nack func()
+}
+
+// Bus defines the interface for publishing and subscribing
+type Bus interface {
+        Publish(topic string, payload []byte) error
+        Subscribe(topic string) &lt;-chan Event
+}
+
+// MemoryBus is a high-speed, volatile event bus using Go channels
+type MemoryBus struct {
+        subscribers map[string][]chan Event
+        lock        sync.RWMutex
+        seqCounter  uint64
+}
+
+func NewMemoryBus() *MemoryBus <span class="cov8" title="1">{
+        return &amp;MemoryBus{
+                subscribers: make(map[string][]chan Event),
+        }
+}</span>
+
+// Publish sends data to all subscribers of a topic without blocking
+func (b *MemoryBus) Publish(topic string, payload []byte) error <span class="cov8" title="1">{
+        b.lock.Lock()
+        b.seqCounter++
+        id := b.seqCounter
+        b.lock.Unlock()
+
+        event := Event{
+                ID:        id,
+                Topic:     topic,
+                Payload:   payload,
+                Mode:      ModeVolatile,
+                Timestamp: time.Now(),
+                Ack:       func() </span>{<span class="cov8" title="1">}</span>, // No-op for volatile mode
+                Nack:      func() {<span class="cov0" title="0">}</span>,
+        }
+
+        <span class="cov8" title="1">b.lock.RLock()
+        subs := b.subscribers[topic]
+        b.lock.RUnlock()
+
+        for _, ch := range subs </span><span class="cov8" title="1">{
+                // Non-blocking Ring Buffer logic
+                select </span>{
+                case ch &lt;- event:<span class="cov8" title="1"></span>
+                default:<span class="cov8" title="1">
+                        // Channel full: drop oldest unread message to make room for newest
+                        select </span>{
+                        case &lt;-ch:<span class="cov8" title="1"></span>
+                        default:<span class="cov0" title="0"></span>
+                        }
+                        // Push new event
+                        <span class="cov8" title="1">select </span>{
+                        case ch &lt;- event:<span class="cov8" title="1"></span>
+                        default:<span class="cov0" title="0"></span>
+                        }
+                }
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Subscribe returns a channel that receives events for a specific topic
+func (b *MemoryBus) Subscribe(topic string) &lt;-chan Event <span class="cov8" title="1">{
+        b.lock.Lock()
+        defer b.lock.Unlock()
+
+        ch := make(chan Event, 1) // Buffer size 1 for simple backpressure handling
+        b.subscribers[topic] = append(b.subscribers[topic], ch)
+        return ch
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package collector
+
+import "github.com/mekops-labs/siphon/pkg/bus"
+
+// Collector defines the interface for all ingestion modules
+type Collector interface {
+        Start(b bus.Bus)
+        End()
+        RegisterTopic(name string, value string)
+}
+
+type Init func(params any) Collector
+type registry map[string]Init
+
+// Main registry of all available collector classes
+var Registry = make(registry)
+
+func (c registry) Add(name string, constructor Init) <span class="cov8" title="1">{
+        c[name] = constructor
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package file
+
+import (
+        "context"
+        "log"
+        "os"
+        "sync"
+        "time"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/collector"
+        "github.com/mitchellh/mapstructure"
+)
+
+type FileParams struct {
+        Interval int `mapstructure:"interval"` // in seconds
+}
+
+type fileSource struct {
+        params FileParams
+        paths  map[string]string
+        lock   sync.Mutex
+        bus    bus.Bus
+
+        ctx    context.Context
+        cancel context.CancelFunc
+        wg     sync.WaitGroup
+}
+
+// Ensure fileSource implements the Collector interface
+var _ collector.Collector = (*fileSource)(nil)
+
+func init() <span class="cov8" title="1">{
+        collector.Registry.Add("file", New)
+}</span>
+
+func New(p any) collector.Collector <span class="cov8" title="1">{
+        var opt FileParams
+        if err := mapstructure.Decode(p, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                log.Printf("File collector config error: %v", err)
+                return nil
+        }</span>
+
+        // Default to 10 seconds if not specified
+        <span class="cov8" title="1">if opt.Interval &lt;= 0 </span><span class="cov0" title="0">{
+                opt.Interval = 10
+        }</span>
+
+        <span class="cov8" title="1">ctx, cancel := context.WithCancel(context.Background())
+
+        return &amp;fileSource{
+                params: opt,
+                paths:  make(map[string]string),
+                ctx:    ctx,
+                cancel: cancel,
+        }</span>
+}
+
+func (f *fileSource) RegisterTopic(name string, value string) <span class="cov8" title="1">{
+        f.lock.Lock()
+        defer f.lock.Unlock()
+
+        f.paths[name] = value
+}</span>
+
+func (f *fileSource) Start(b bus.Bus) <span class="cov8" title="1">{
+        f.bus = b
+        f.wg.Add(1)
+
+        go func() </span><span class="cov8" title="1">{
+                defer f.wg.Done()
+                ticker := time.NewTicker(time.Duration(f.params.Interval) * time.Second)
+                defer ticker.Stop()
+
+                // Do an immediate initial read
+                f.readFiles()
+
+                for </span><span class="cov8" title="1">{
+                        select </span>{
+                        case &lt;-f.ctx.Done():<span class="cov8" title="1">
+                                return</span>
+                        case &lt;-ticker.C:<span class="cov0" title="0">
+                                f.readFiles()</span>
+                        }
+                }
+        }()
+}
+
+func (f *fileSource) readFiles() <span class="cov8" title="1">{
+        f.lock.Lock()
+        defer f.lock.Unlock()
+
+        for topic, path := range f.paths </span><span class="cov8" title="1">{
+                data, err := os.ReadFile(path)
+                if err != nil </span><span class="cov8" title="1">{
+                        log.Printf("File read error (%s): %v", path, err)
+                        continue</span>
+                }
+
+                // Publish raw file contents to the Event Bus
+                <span class="cov8" title="1">if err := f.bus.Publish(topic, data); err != nil </span><span class="cov8" title="1">{
+                        log.Printf("File Bus Publish Error (%s): %v", topic, err)
+                }</span>
+        }
+}
+
+func (f *fileSource) End() <span class="cov8" title="1">{
+        f.cancel()
+        f.wg.Wait()
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package hass
+
+import (
+        "context"
+        "fmt"
+        "io"
+        "log"
+        "net/http"
+        "net/url"
+        "os"
+        "sync"
+        "time"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/collector"
+        "github.com/mitchellh/mapstructure"
+)
+
+type HassParams struct {
+        Interval int `mapstructure:"interval"` // Polling interval in seconds
+}
+
+type hassSource struct {
+        params   HassParams
+        entities map[string]string // alias -&gt; entity_id
+        lock     sync.Mutex
+        bus      bus.Bus
+        client   *http.Client
+
+        ctx    context.Context
+        cancel context.CancelFunc
+        wg     sync.WaitGroup
+}
+
+// Ensure hassSource implements the Collector interface
+var _ collector.Collector = (*hassSource)(nil)
+
+func init() <span class="cov8" title="1">{
+        collector.Registry.Add("hass", New)
+}</span>
+
+func New(p any) collector.Collector <span class="cov8" title="1">{
+        var opt HassParams
+        if err := mapstructure.Decode(p, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                log.Printf("HASS collector config error: %v", err)
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">if opt.Interval &lt;= 0 </span><span class="cov8" title="1">{
+                opt.Interval = 30 // Default to 30 seconds
+        }</span>
+
+        <span class="cov8" title="1">ctx, cancel := context.WithCancel(context.Background())
+
+        return &amp;hassSource{
+                params:   opt,
+                entities: make(map[string]string),
+                client:   &amp;http.Client{Timeout: 10 * time.Second},
+                ctx:      ctx,
+                cancel:   cancel,
+        }</span>
+}
+
+func (h *hassSource) RegisterTopic(alias, topic string) <span class="cov8" title="1">{
+        h.lock.Lock()
+        defer h.lock.Unlock()
+        h.entities[alias] = topic
+}</span>
+
+func (h *hassSource) Start(b bus.Bus) <span class="cov0" title="0">{
+        h.bus = b
+        h.wg.Add(1)
+
+        go func() </span><span class="cov0" title="0">{
+                defer h.wg.Done()
+                ticker := time.NewTicker(time.Duration(h.params.Interval) * time.Second)
+                defer ticker.Stop()
+
+                h.fetchStates() // Initial run
+
+                for </span><span class="cov0" title="0">{
+                        select </span>{
+                        case &lt;-h.ctx.Done():<span class="cov0" title="0">
+                                return</span>
+                        case &lt;-ticker.C:<span class="cov0" title="0">
+                                h.fetchStates()</span>
+                        }
+                }
+        }()
+}
+
+func (h *hassSource) fetchStates() <span class="cov8" title="1">{
+        h.lock.Lock()
+        defer h.lock.Unlock()
+
+        // Grab the token automatically injected by the HA Supervisor
+        token := os.Getenv("SUPERVISOR_TOKEN")
+        if token == "" </span><span class="cov8" title="1">{
+                log.Println("HASS Collector Warning: SUPERVISOR_TOKEN not found. Are you running inside Home Assistant?")
+                return
+        }</span>
+
+        <span class="cov8" title="1">for alias, entityID := range h.entities </span><span class="cov8" title="1">{
+                var addr string
+                // Use the internal Supervisor proxy to hit the Core API safely
+                if entityID == "*" </span><span class="cov0" title="0">{
+                        addr = "http://supervisor/core/api/states"
+
+                }</span> else<span class="cov8" title="1"> {
+                        // Ensure the entity ID is URL-encoded
+                        encodedEntityID := url.PathEscape(entityID)
+                        addr = fmt.Sprintf("http://supervisor/core/api/states/%s", encodedEntityID)
+                }</span>
+
+                <span class="cov8" title="1">req, err := http.NewRequestWithContext(h.ctx, http.MethodGet, addr, nil)
+                if err != nil </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">req.Header.Set("Authorization", "Bearer "+token)
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := h.client.Do(req)
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Printf("HASS API Request failed [%s]: %v", entityID, err)
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">body, err := io.ReadAll(resp.Body)
+                resp.Body.Close()
+
+                if err == nil &amp;&amp; resp.StatusCode == 200 </span><span class="cov8" title="1">{
+                        // Publish the raw JSON response to the Event Bus using the ALIAS
+                        if err := h.bus.Publish(alias, body); err != nil </span><span class="cov0" title="0">{
+                                log.Printf("HASS Bus Publish Error [%s]: %v", alias, err)
+                        }</span>
+                } else<span class="cov0" title="0"> {
+                        log.Printf("HASS API Error [%s]: HTTP %d", entityID, resp.StatusCode)
+                }</span>
+        }
+}
+
+func (h *hassSource) End() <span class="cov0" title="0">{
+        h.cancel()
+        h.wg.Wait()
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package mqtt
+
+import (
+        "crypto/tls"
+        "log"
+        "sync"
+
+        mqtt "github.com/eclipse/paho.mqtt.golang"
+        "github.com/mekops-labs/siphon/internal/utils"
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/collector"
+        "github.com/mitchellh/mapstructure"
+)
+
+type mqttSource struct {
+        client      mqtt.Client
+        mqttOptions *mqtt.ClientOptions
+        topics      map[string]string // List of topics requested by the V2 Pipelines
+        lock        sync.Mutex
+        bus         bus.Bus // Reference to the central Event Bus
+}
+
+type MqttParams struct {
+        Url  string
+        User string
+        Pass string
+}
+
+// Ensure mqttSource implements the new Collector interface
+var _ collector.Collector = (*mqttSource)(nil)
+
+func init() <span class="cov8" title="1">{
+        collector.Registry.Add("mqtt", New)
+}</span>
+
+func New(p any) collector.Collector <span class="cov8" title="1">{
+        var opt MqttParams
+
+        if err := mapstructure.Decode(p, &amp;opt); err != nil </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">if opt.Url == "" </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">m := &amp;mqttSource{
+                topics: make(map[string]string),
+        }
+
+        opts := mqtt.NewClientOptions()
+        opts.AddBroker(opt.Url)
+        opts.SetClientID("siphon-" + utils.RandomString(5))
+        opts.SetUsername(opt.User)
+        opts.SetPassword(opt.Pass)
+        opts.SetAutoReconnect(true)
+        opts.SetConnectRetry(true)
+        opts.SetTLSConfig(&amp;tls.Config{RootCAs: nil})
+
+        // Connection handlers
+        opts.OnConnect = func(client mqtt.Client) </span><span class="cov0" title="0">{
+                log.Print("MQTT connected to broker. Subscribing to pipeline topics...")
+                m.subscribe()
+        }</span>
+        <span class="cov8" title="1">opts.OnConnectionLost = func(client mqtt.Client, err error) </span><span class="cov0" title="0">{
+                log.Printf("MQTT connection lost: %v", err)
+        }</span>
+
+        <span class="cov8" title="1">m.mqttOptions = opts
+        m.client = mqtt.NewClient(opts)
+
+        return m</span>
+}
+
+func (m *mqttSource) subscribe() <span class="cov0" title="0">{
+        if !m.client.IsConnected() || m.bus == nil </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">m.lock.Lock()
+        defer m.lock.Unlock()
+
+        for busTopic, topic := range m.topics </span><span class="cov0" title="0">{
+                // Subscribe and push raw payloads directly to the Event Bus
+                if token := m.client.Subscribe(topic, 0, func(c mqtt.Client, msg mqtt.Message) </span><span class="cov0" title="0">{
+
+                        if err := m.bus.Publish(busTopic, msg.Payload()); err != nil </span><span class="cov0" title="0">{
+                                log.Printf("MQTT Bus Publish Error (%s): %v", msg.Topic(), err)
+                        }</span>
+
+                }); token.Wait() &amp;&amp; token.Error() != nil <span class="cov0" title="0">{
+                        log.Printf("MQTT Subscribe Error (%s): %v", topic, token.Error())
+                }</span> else<span class="cov0" title="0"> {
+                        log.Printf("MQTT Subscribed to topic: %s", topic)
+                }</span>
+        }
+}
+
+// Start connects to the broker and saves the bus reference
+func (m *mqttSource) Start(b bus.Bus) <span class="cov0" title="0">{
+        m.bus = b
+        if token := m.client.Connect(); token.Wait() &amp;&amp; token.Error() != nil </span><span class="cov0" title="0">{
+                log.Printf("MQTT connect error: %v", token.Error())
+        }</span>
+}
+
+func (m *mqttSource) End() <span class="cov0" title="0">{
+        m.client.Disconnect(100)
+}</span>
+
+// RegisterTopic tells the collector what to listen for based on pipeline configs.
+func (m *mqttSource) RegisterTopic(name string, value string) <span class="cov8" title="1">{
+        m.lock.Lock()
+        m.topics[name] = value
+        m.lock.Unlock()
+
+        // If already connected (e.g., config reload), subscribe immediately
+        if m.client.IsConnected() </span><span class="cov0" title="0">{
+                m.subscribe()
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package rest
+
+import (
+        "bytes"
+        "context"
+        "io"
+        "log"
+        "net/http"
+        "sync"
+        "time"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/collector"
+        "github.com/mitchellh/mapstructure"
+)
+
+type RestParams struct {
+        Interval int               `mapstructure:"interval"` // Polling interval in seconds
+        Method   string            `mapstructure:"method"`   // HTTP Method (GET, POST, etc.)
+        Headers  map[string]string `mapstructure:"headers"`  // Custom headers (e.g. Authorization)
+        Body     string            `mapstructure:"body"`     // Optional request body
+        Timeout  int               `mapstructure:"timeout"`  // Request timeout in seconds
+}
+
+type restSource struct {
+        params RestParams
+        urls   map[string]string // alias -&gt; Target URL
+        lock   sync.Mutex
+        bus    bus.Bus
+        client *http.Client
+
+        ctx    context.Context
+        cancel context.CancelFunc
+        wg     sync.WaitGroup
+}
+
+// Ensure restSource implements the Collector interface
+var _ collector.Collector = (*restSource)(nil)
+
+func init() <span class="cov8" title="1">{
+        collector.Registry.Add("rest", New)
+}</span>
+
+func New(p any) collector.Collector <span class="cov8" title="1">{
+        var opt RestParams
+        if err := mapstructure.Decode(p, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                log.Printf("REST collector config error: %v", err)
+                return nil
+        }</span>
+
+        // Apply sensible defaults
+        <span class="cov8" title="1">if opt.Interval &lt;= 0 </span><span class="cov8" title="1">{
+                opt.Interval = 60
+        }</span>
+        <span class="cov8" title="1">if opt.Method == "" </span><span class="cov8" title="1">{
+                opt.Method = http.MethodGet
+        }</span>
+        <span class="cov8" title="1">if opt.Timeout &lt;= 0 </span><span class="cov8" title="1">{
+                opt.Timeout = 10
+        }</span>
+
+        <span class="cov8" title="1">ctx, cancel := context.WithCancel(context.Background())
+
+        return &amp;restSource{
+                params: opt,
+                urls:   make(map[string]string),
+                client: &amp;http.Client{Timeout: time.Duration(opt.Timeout) * time.Second},
+                ctx:    ctx,
+                cancel: cancel,
+        }</span>
+}
+
+func (r *restSource) RegisterTopic(alias, topic string) <span class="cov8" title="1">{
+        r.lock.Lock()
+        defer r.lock.Unlock()
+        r.urls[alias] = topic
+}</span>
+
+func (r *restSource) Start(b bus.Bus) <span class="cov8" title="1">{
+        r.bus = b
+        r.wg.Add(1)
+
+        go func() </span><span class="cov8" title="1">{
+                defer r.wg.Done()
+                ticker := time.NewTicker(time.Duration(r.params.Interval) * time.Second)
+                defer ticker.Stop()
+
+                r.fetchUrls() // Fire immediately on startup
+
+                for </span><span class="cov8" title="1">{
+                        select </span>{
+                        case &lt;-r.ctx.Done():<span class="cov8" title="1">
+                                return</span>
+                        case &lt;-ticker.C:<span class="cov0" title="0">
+                                r.fetchUrls()</span>
+                        }
+                }
+        }()
+}
+
+func (r *restSource) fetchUrls() <span class="cov8" title="1">{
+        r.lock.Lock()
+        defer r.lock.Unlock()
+
+        for alias, targetURL := range r.urls </span><span class="cov8" title="1">{
+                var reqBody io.Reader
+                if r.params.Body != "" </span><span class="cov8" title="1">{
+                        reqBody = bytes.NewBufferString(r.params.Body)
+                }</span>
+
+                <span class="cov8" title="1">req, err := http.NewRequestWithContext(r.ctx, r.params.Method, targetURL, reqBody)
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Printf("REST Collector failed to build request [%s]: %v", alias, err)
+                        continue</span>
+                }
+
+                // Inject custom headers
+                <span class="cov8" title="1">for key, val := range r.params.Headers </span><span class="cov8" title="1">{
+                        req.Header.Set(key, val)
+                }</span>
+
+                <span class="cov8" title="1">resp, err := r.client.Do(req)
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Printf("REST Collector request failed [%s]: %v", alias, err)
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">bodyBytes, err := io.ReadAll(resp.Body)
+                resp.Body.Close()
+
+                // Only publish successful responses to the Event Bus
+                if err == nil &amp;&amp; resp.StatusCode &gt;= 200 &amp;&amp; resp.StatusCode &lt; 300 </span><span class="cov8" title="1">{
+                        if err := r.bus.Publish(alias, bodyBytes); err != nil </span><span class="cov0" title="0">{
+                                log.Printf("REST Bus Publish Error [%s]: %v", alias, err)
+                        }</span>
+                } else<span class="cov8" title="1"> {
+                        log.Printf("REST API Error [%s]: HTTP %d", targetURL, resp.StatusCode)
+                }</span>
+        }
+}
+
+func (r *restSource) End() <span class="cov8" title="1">{
+        r.cancel()
+        r.wg.Wait()
+        log.Println("REST Collector successfully stopped.")
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package shell
+
+import (
+        "context"
+        "log"
+        "os/exec"
+        "sync"
+        "time"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/collector"
+        "github.com/mitchellh/mapstructure"
+)
+
+type ShellParams struct {
+        Interval int `mapstructure:"interval"` // in seconds
+}
+
+type shellSource struct {
+        params   ShellParams
+        commands map[string]string
+        lock     sync.Mutex
+        bus      bus.Bus
+
+        ctx    context.Context
+        cancel context.CancelFunc
+        wg     sync.WaitGroup
+}
+
+// Ensure shellSource implements the Collector interface
+var _ collector.Collector = (*shellSource)(nil)
+
+func init() <span class="cov8" title="1">{
+        collector.Registry.Add("shell", New)
+}</span>
+
+func New(p any) collector.Collector <span class="cov8" title="1">{
+        var opt ShellParams
+        if err := mapstructure.Decode(p, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                log.Printf("Shell collector config error: %v", err)
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">if opt.Interval &lt;= 0 </span><span class="cov0" title="0">{
+                opt.Interval = 10
+        }</span>
+
+        <span class="cov8" title="1">ctx, cancel := context.WithCancel(context.Background())
+
+        return &amp;shellSource{
+                params:   opt,
+                commands: make(map[string]string),
+                ctx:      ctx,
+                cancel:   cancel,
+        }</span>
+}
+
+func (s *shellSource) RegisterTopic(name string, value string) <span class="cov8" title="1">{
+        s.lock.Lock()
+        defer s.lock.Unlock()
+
+        // For the shell collector, the "topic" is the actual shell command
+        s.commands[name] = value
+}</span>
+
+func (s *shellSource) Start(b bus.Bus) <span class="cov8" title="1">{
+        s.bus = b
+        s.wg.Add(1)
+
+        go func() </span><span class="cov8" title="1">{
+                defer s.wg.Done()
+                ticker := time.NewTicker(time.Duration(s.params.Interval) * time.Second)
+                defer ticker.Stop()
+
+                s.executeCommands() // Initial run
+
+                for </span><span class="cov8" title="1">{
+                        select </span>{
+                        case &lt;-s.ctx.Done():<span class="cov8" title="1">
+                                return</span>
+                        case &lt;-ticker.C:<span class="cov0" title="0">
+                                s.executeCommands()</span>
+                        }
+                }
+        }()
+}
+
+func (s *shellSource) executeCommands() <span class="cov8" title="1">{
+        s.lock.Lock()
+        defer s.lock.Unlock()
+
+        for topic, cmdStr := range s.commands </span><span class="cov8" title="1">{
+                // Use "sh -c" to support piping and shell builtins (like awk/grep)
+                cmd := exec.CommandContext(s.ctx, "sh", "-c", cmdStr)
+
+                output, err := cmd.Output() // captures stdout
+                if err != nil </span><span class="cov8" title="1">{
+                        log.Printf("Shell command failed [%s]: %v", cmdStr, err)
+                        continue</span>
+                }
+
+                // Publish standard output to the Event Bus
+                <span class="cov8" title="1">if err := s.bus.Publish(topic, output); err != nil </span><span class="cov0" title="0">{
+                        log.Printf("Shell Bus Publish Error [%s]: %v", topic, err)
+                }</span>
+        }
+}
+
+func (s *shellSource) End() <span class="cov8" title="1">{
+        s.cancel()
+        s.wg.Wait()
+}</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package webhook
+
+import (
+        "context"
+        "crypto/sha256"
+        "encoding/hex"
+        "fmt"
+        "io"
+        "log"
+        "net/http"
+        "sync"
+        "time"
+
+        "golang.org/x/time/rate"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/collector"
+        "github.com/mitchellh/mapstructure"
+)
+
+type webhookParams struct {
+        Port      int     `mapstructure:"port"`
+        Token     string  `mapstructure:"token"`
+        MaxBodyMB int64   `mapstructure:"max_body_mb"`
+        RPS       float64 `mapstructure:"rps"`
+        Burst     int     `mapstructure:"burst"`
+        DedupeTTL int     `mapstructure:"dedupe_ttl"`
+}
+
+type webhookSource struct {
+        params  webhookParams
+        routes  map[string]string
+        lock    sync.Mutex
+        bus     bus.Bus
+        limiter *rate.Limiter
+
+        // NEW: Idempotency Cache State
+        seenCache map[string]time.Time
+        cacheLock sync.RWMutex
+
+        server *http.Server
+        ctx    context.Context
+        cancel context.CancelFunc
+        wg     sync.WaitGroup
+}
+
+// Ensure webhookSource implements the Collector interface
+var _ collector.Collector = (*webhookSource)(nil)
+
+func init() <span class="cov8" title="1">{
+        collector.Registry.Add("webhook", New)
+}</span>
+
+func New(p any) collector.Collector <span class="cov8" title="1">{
+        var opt webhookParams
+        if err := mapstructure.Decode(p, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                log.Printf("Webhook collector config error: %v", err)
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">if opt.Port == 0 </span><span class="cov8" title="1">{
+                opt.Port = 8080
+        }</span>
+        <span class="cov8" title="1">if opt.MaxBodyMB &lt;= 0 </span><span class="cov8" title="1">{
+                opt.MaxBodyMB = 2
+        }</span>
+        <span class="cov8" title="1">if opt.RPS &lt;= 0 </span><span class="cov8" title="1">{
+                opt.RPS = 10.0
+        }</span>
+        <span class="cov8" title="1">if opt.Burst &lt;= 0 </span><span class="cov8" title="1">{
+                opt.Burst = 20
+        }</span>
+        <span class="cov8" title="1">if opt.DedupeTTL &lt;= 0 </span><span class="cov8" title="1">{
+                opt.DedupeTTL = 300 // Default: Remember payloads for 5 minutes (300s)
+        }</span>
+
+        <span class="cov8" title="1">ctx, cancel := context.WithCancel(context.Background())
+
+        return &amp;webhookSource{
+                params:    opt,
+                routes:    make(map[string]string),
+                limiter:   rate.NewLimiter(rate.Limit(opt.RPS), opt.Burst),
+                seenCache: make(map[string]time.Time),
+                ctx:       ctx,
+                cancel:    cancel,
+        }</span>
+}
+
+func (w *webhookSource) RegisterTopic(alias, topic string) <span class="cov8" title="1">{
+        w.lock.Lock()
+        defer w.lock.Unlock()
+        w.routes[alias] = topic
+}</span>
+
+func (w *webhookSource) Start(b bus.Bus) <span class="cov8" title="1">{
+        w.bus = b
+        w.wg.Add(1)
+
+        // Start the background cache cleanup routine
+        go w.cleanupCache()
+
+        mux := http.NewServeMux()
+
+        for alias, path := range w.routes </span><span class="cov8" title="1">{
+                a := alias
+                p := path
+
+                mux.HandleFunc(p, func(rw http.ResponseWriter, req *http.Request) </span><span class="cov8" title="1">{
+                        if !w.limiter.Allow() </span><span class="cov0" title="0">{
+                                http.Error(rw, "429 Too Many Requests", http.StatusTooManyRequests)
+                                return
+                        }</span>
+
+                        <span class="cov8" title="1">if req.Method != http.MethodPost &amp;&amp; req.Method != http.MethodPut </span><span class="cov0" title="0">{
+                                http.Error(rw, "method not allowed", http.StatusMethodNotAllowed)
+                                return
+                        }</span>
+
+                        <span class="cov8" title="1">if w.params.Token != "" </span><span class="cov8" title="1">{
+                                authHeader := req.Header.Get("Authorization")
+                                if authHeader != "Bearer "+w.params.Token </span><span class="cov8" title="1">{
+                                        http.Error(rw, "unauthorized", http.StatusUnauthorized)
+                                        return
+                                }</span>
+                        }
+
+                        <span class="cov8" title="1">maxBytes := w.params.MaxBodyMB * 1024 * 1024
+                        req.Body = http.MaxBytesReader(rw, req.Body, maxBytes)
+
+                        body, err := io.ReadAll(req.Body)
+                        if err != nil </span><span class="cov8" title="1">{
+                                http.Error(rw, "payload too large or malformed", http.StatusRequestEntityTooLarge)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">defer req.Body.Close()
+
+                        if len(body) == 0 </span><span class="cov0" title="0">{
+                                rw.WriteHeader(http.StatusOK)
+                                return
+                        }</span>
+
+                        // ==========================================
+                        // SECURITY 6: Deduplication / Idempotency
+                        // ==========================================
+                        // 1. Hash the body
+                        <span class="cov8" title="1">hashBytes := sha256.Sum256(body)
+                        hashStr := hex.EncodeToString(hashBytes[:])
+
+                        // 2. Check if we have seen it recently
+                        w.cacheLock.RLock()
+                        _, seen := w.seenCache[hashStr]
+                        w.cacheLock.RUnlock()
+
+                        if seen </span><span class="cov0" title="0">{
+                                log.Printf("Webhook [%s]: Ignored duplicate payload (Hash: %s)", a, hashStr[:8])
+                                http.Error(rw, "duplicate payload", http.StatusConflict)
+                                return
+                        }
+
+                        // 3. Mark it as seen
+                        w</span></span></span></span></span>.cacheLock.Lock()
+                        w.seenCache[hashStr] = time.Now()
+                        w.cacheLock.Unlock()
+                        // ==========================================
+
+                        if err := w.bus.Publish(a, body); err != nil </span>{
+                                log.Printf("Webhook Bus Publish Error [%s]: %v", a, err)
+                                http.Error(rw, "internal routing error", http.StatusInternalServerError)
+                                return
+</span>                        }</span>
+
+                        rw.WriteHeader(http.StatusOK)
+                        r</span>w.Write([]byte("OK"))</span>
+                })
+        }
+
+</span>        <span class="cov8" title="1">w.server = &amp;http.Server{
+                Addr:         fmt.Sprintf(":%d", w.params.Port),
+                Handler:      mux,
+                ReadTimeout:  5 * time.Second,
+                WriteTimeout: 10 * time.Second,
+                IdleTimeout:  15 * time.Second,
+        }
+
+        go func() </span>{
+                defer w.wg.Done()
+                log.Printf("Starting Webhook HTTP listener on port %d...", w.params.Port)
+                if err :=</span> w.server.ListenAndServe(); err != nil &amp;&amp; err != http.ErrServerClosed </span>{
+                        log.Printf("Webhook listener error: %v", err)
+                }
+        }()
+</span></span>}
+
+</span>// evictExpiredEntries removes cache entries older than DedupeTTL. It is called
+// periodically by cleanupCache and can be called directly in tests.
+func (w *webhookSource) evictExpiredEntries() <span class="cov8" title="1">{
+        ttlDuration := time.Duration(w.params.DedupeTTL) * time.Second
+        now := time.Now()
+        w.cacheLock.Lock()
+        for hash, timestamp := range w.seenCache </span>{
+                if now.Sub(timestamp) &gt; ttlDuration {
+                        delete(w.seenCache, hash)
+                }
+</span></span></span>        }
+</span>        w.cacheLock.Unlock()
+}
+</span></span>
+/<span class="cov0" title="0">/ cleanupCache perio</span>dically sweeps the seenCache and removes expired hashes
+// to prevent the application from slowly running out of memory.
+func (w *webhookSource) cleanupCache() <span class="cov8" title="1">{
+        ticker := time.NewTicker(time.Duration(w.params.DedupeTTL) * time.Second)
+        defer ticker.Stop()
+
+        for </span>{
+                select {
+                case &lt;-w.ctx.Done():
+                        re</span></span>turn</span>
+                case &lt;-</span>ticker.C:<span class="cov0" title="0">
+                        w.evictExpiredEntries()</span>
+                }
+</span>        }
+}
+</span>
+func (w *webhookSource) End() <span class="cov8" title="1">{
+        w.cancel() // Stops the cache cleanup goroutine
+        if w.server != nil </span><span class="cov8" title="1">{
+                ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+                defer cancel()
+                w.server.Shutdown(ctx)
+        }</span></span>
+        w.wg.Wait()
+        log.Println("Webhook Collector successfully stopped.")
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package editor
+
+import (
+        "embed"
+        "encoding/json"
+        "fmt"
+        "io"
+        "log"
+        "net/http"
+        "os"
+)
+
+//go:embed index.html
+var ui embed.FS
+
+func newMux(configPath string, reload chan&lt;- struct{}, status *Status, version string) *http.ServeMux <span class="cov8" title="1">{
+        mux := http.NewServeMux()
+
+        mux.Handle("/", http.FileServer(http.FS(ui)))
+
+        mux.HandleFunc("/api/config", func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                switch r.Method </span>{
+
+                case http.MethodGet:<span class="cov8" title="1">
+                        data, err := os.ReadFile(configPath)
+                        if err != nil </span><span class="cov8" title="1">{
+                                http.Error(w, "Failed to read config", http.StatusInternalServerError)
+                                log.Printf("Editor: Failed to read config (%s): %v", configPath, err)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">w.Header().Set("Content-Type", "text/yaml")
+                        w.Write(data)</span>
+
+                case http.MethodPost:<span class="cov8" title="1">
+                        body, err := io.ReadAll(r.Body)
+                        if err != nil || len(body) == 0 </span><span class="cov8" title="1">{
+                                http.Error(w, "Invalid request body", http.StatusBadRequest)
+                                log.Printf("Editor: Failed to read request body: %v", err)
+                                return
+                        }</span>
+
+                        <span class="cov8" title="1">if err := os.WriteFile(configPath, body, 0644); err != nil </span><span class="cov8" title="1">{
+                                log.Printf("Editor: Failed to write config (%s): %v", configPath, err)
+                                http.Error(w, "Failed to save file", http.StatusInternalServerError)
+                                return
+                        }</span>
+
+                        <span class="cov8" title="1">log.Println("Editor: config.yaml updated via Web UI — signalling reload")
+                        select </span>{
+                        case reload &lt;- struct{}{}:<span class="cov8" title="1"></span>
+                        default:<span class="cov8" title="1"></span>
+                        }
+
+                        <span class="cov8" title="1">w.WriteHeader(http.StatusOK)
+                        w.Write([]byte("Saved"))</span>
+
+                default:<span class="cov8" title="1">
+                        http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)</span>
+                }
+        })
+
+        <span class="cov8" title="1">mux.HandleFunc("/api/version", func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                w.Header().Set("Content-Type", "application/json")
+                json.NewEncoder(w).Encode(map[string]string{"version": version})
+        }</span>)
+
+        <span class="cov8" title="1">mux.HandleFunc("/api/status", func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                snap := status.Get()
+                warnings := snap.Warnings
+                if warnings == nil </span><span class="cov0" title="0">{
+                        warnings = []string{}
+                }</span>
+                <span class="cov8" title="1">w.Header().Set("Content-Type", "application/json")
+                json.NewEncoder(w).Encode(map[string]any{
+                        "ok":              snap.OK,
+                        "message":         snap.Message,
+                        "pipeline_count":  snap.PipelineCount,
+                        "collector_count": snap.CollectorCount,
+                        "sink_count":      snap.SinkCount,
+                        "warnings":        warnings,
+                })</span>
+        })
+
+        <span class="cov8" title="1">return mux</span>
+}
+
+// Start launches the config editor web server. It runs for the lifetime of the
+// process and is intentionally independent of the engine lifecycle, so it
+// remains reachable even when the engine fails to start due to config errors.
+func Start(port int, configPath string, reload chan&lt;- struct{}, status *Status, version string) <span class="cov0" title="0">{
+        mux := newMux(configPath, reload, status, version)
+
+        addr := fmt.Sprintf("0.0.0.0:%d", port)
+        log.Printf("Starting embedded config editor on http://%s", addr)
+
+        if err := http.ListenAndServe(addr, mux); err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Editor server crashed: %v", err)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package editor
+
+import "sync"
+
+// Snapshot is an immutable copy of the engine status fields.
+type Snapshot struct {
+        OK             bool
+        Message        string
+        PipelineCount  int
+        CollectorCount int
+        SinkCount      int
+        Warnings       []string
+}
+
+// Status holds the current engine state, safe for concurrent use.
+type Status struct {
+        mu             sync.RWMutex
+        ok             bool
+        message        string
+        pipelineCount  int
+        collectorCount int
+        sinkCount      int
+        warnings       []string
+}
+
+func NewStatus() *Status <span class="cov8" title="1">{
+        return &amp;Status{ok: false, message: "Starting..."}
+}</span>
+
+// Set records a simple ok/error state and clears all component details.
+// Use SetRunning when the engine started successfully.
+func (s *Status) Set(ok bool, message string) <span class="cov8" title="1">{
+        s.mu.Lock()
+        defer s.mu.Unlock()
+        s.ok = ok
+        s.message = message
+        s.pipelineCount = 0
+        s.collectorCount = 0
+        s.sinkCount = 0
+        s.warnings = nil
+}</span>
+
+// SetRunning marks the engine as running with component counts and any
+// non-fatal warnings collected during startup (e.g. a sink that failed
+// to initialise, or a pipeline that failed to compile).
+func (s *Status) SetRunning(pipelineCount, collectorCount, sinkCount int, warnings []string) <span class="cov8" title="1">{
+        s.mu.Lock()
+        defer s.mu.Unlock()
+        s.ok = true
+        s.message = "Running"
+        s.pipelineCount = pipelineCount
+        s.collectorCount = collectorCount
+        s.sinkCount = sinkCount
+        w := make([]string, len(warnings))
+        copy(w, warnings)
+        s.warnings = w
+}</span>
+
+// Get returns an immutable snapshot of the current status.
+func (s *Status) Get() Snapshot <span class="cov8" title="1">{
+        s.mu.RLock()
+        defer s.mu.RUnlock()
+        w := make([]string, len(s.warnings))
+        copy(w, s.warnings)
+        return Snapshot{
+                OK:             s.ok,
+                Message:        s.message,
+                PipelineCount:  s.pipelineCount,
+                CollectorCount: s.collectorCount,
+                SinkCount:      s.sinkCount,
+                Warnings:       w,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package jsonpath
+
+import (
+        "encoding/json"
+        "fmt"
+
+        "github.com/mekops-labs/siphon/pkg/parser"
+
+        "github.com/PaesslerAG/jsonpath"
+)
+
+type jsonpathParser struct{}
+
+func init() <span class="cov8" title="1">{
+        parser.Register("jsonpath", func() parser.Parser </span><span class="cov0" title="0">{ return &amp;jsonpathParser{} }</span>)
+}
+
+func (_ *jsonpathParser) Parse(payload []byte, vars map[string]string) (map[string]interface{}, error) <span class="cov8" title="1">{
+        result := make(map[string]interface{})
+        v := interface{}(nil)
+
+        err := json.Unmarshal(payload, &amp;v)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("invalid json in payload: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">for varName, jsonPath := range vars </span><span class="cov8" title="1">{
+                value, err := jsonpath.Get(jsonPath, v)
+                if err != nil </span><span class="cov8" title="1">{
+                        return nil, fmt.Errorf("jsonpath error for %s: %w", varName, err)
+                }</span>
+
+                <span class="cov8" title="1">result[varName] = value</span>
+        }
+
+        <span class="cov8" title="1">return result, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package parser
+
+// Parser defines the interface for converting raw bytes into structured variables.
+type Parser interface {
+        // Parse takes the raw payload and a map of variable extraction rules (e.g., {"temp": "$.T"})
+        // and returns the extracted variables.
+        Parse(payload []byte, vars map[string]string) (map[string]any, error)
+}
+
+// Registry holds the constructor functions for available parsers
+var Registry = make(map[string]func() Parser)
+
+func Register(name string, factory func() Parser) <span class="cov8" title="1">{
+        Registry[name] = factory
+}</span>
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package regex
+
+import (
+        "fmt"
+        "regexp"
+
+        "github.com/mekops-labs/siphon/pkg/parser"
+)
+
+type regexParser struct{}
+
+func init() <span class="cov8" title="1">{
+        parser.Register("regex", func() parser.Parser </span><span class="cov0" title="0">{ return &amp;regexParser{} }</span>)
+}
+
+func (p *regexParser) Parse(payload []byte, vars map[string]string) (map[string]any, error) <span class="cov8" title="1">{
+        result := make(map[string]any)
+        text := string(payload)
+
+        for varName, regexStr := range vars </span><span class="cov8" title="1">{
+                re, err := regexp.Compile(regexStr)
+                if err != nil </span><span class="cov8" title="1">{
+                        return nil, fmt.Errorf("invalid regex for %s: %w", varName, err)
+                }</span>
+
+                <span class="cov8" title="1">match := re.FindStringSubmatch(text)
+                if match == nil </span><span class="cov8" title="1">{
+                        result[varName] = "" // No match found, return empty string
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">if len(match) &gt; 1 </span><span class="cov8" title="1">{
+                        result[varName] = match[1] // Use the first capturing group
+                }</span> else<span class="cov8" title="1"> {
+                        result[varName] = match[0] // No capturing group, use the whole match
+                }</span>
+        }
+
+        <span class="cov8" title="1">return result, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package pipeline
+
+import (
+        "bytes"
+        "context"
+        "encoding/json"
+        "fmt"
+        "log"
+        "maps"
+        "sync"
+        "text/template"
+        "time"
+
+        "github.com/antonmedv/expr"
+        "github.com/antonmedv/expr/vm"
+        "github.com/go-co-op/gocron"
+        "github.com/mekops-labs/siphon/internal/config"
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/parser"
+        "github.com/mekops-labs/siphon/pkg/sink"
+)
+
+// compiledSink holds the pre-compiled formatters for maximum performance
+type compiledSink struct {
+        Name     string
+        Sink     sink.Sink
+        Format   string
+        ExprProg *vm.Program
+        Template *template.Template
+}
+
+type transformProgram struct {
+        VarName string
+        Program *vm.Program
+}
+
+// compiledPipeline holds the runtime state of a pipeline
+type compiledPipeline struct {
+        Config     config.PipelineConfig
+        Parser     parser.Parser
+        Transforms []transformProgram
+        Sinks      []compiledSink
+        state      map[string]interface{}    // Pipeline-specific state
+        topicData  map[string]map[string]any // Stores latest parsed data for each topic, keyed by topic name
+        stateLock  sync.Mutex                // Lock for pipeline-specific state updates
+        dispatchMu sync.Mutex                // Ensures ordered dispatch for stateful pipelines
+}
+
+type Runner struct {
+        bus   bus.Bus
+        sinks map[string]sink.Sink
+}
+
+func NewRunner(b bus.Bus, sinks map[string]sink.Sink) *Runner <span class="cov8" title="1">{
+        return &amp;Runner{
+                bus:   b,
+                sinks: sinks,
+        }
+}</span>
+
+// Close gracefully shuts down all sinks managed by the runner
+func (r *Runner) Close() <span class="cov8" title="1">{
+        for name, s := range r.sinks </span><span class="cov8" title="1">{
+                if err := s.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Printf("Failed to close sink '%s': %v", name, err)
+                }</span>
+        }
+}
+
+// Start initializes all configured pipelines. It returns the number of
+// pipelines that started successfully and a slice of warning strings for
+// any pipelines that failed to compile.
+func (r *Runner) Start(ctx context.Context, pipelines []config.PipelineConfig) (started int, warnings []string) <span class="cov8" title="1">{
+        for _, pCfg := range pipelines </span><span class="cov8" title="1">{
+                cp, err := r.compile(pCfg)
+                if err != nil </span><span class="cov8" title="1">{
+                        log.Printf("Failed to compile pipeline '%s': %v", pCfg.Name, err)
+                        warnings = append(warnings, fmt.Sprintf("pipeline %q: %v", pCfg.Name, err))
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">if pCfg.Type == "cron" </span><span class="cov8" title="1">{
+                        log.Printf("Pipeline [%s]: Cron active with schedule '%s'", pCfg.Name, pCfg.Schedule)
+                        go r.runCronPipeline(ctx, cp)
+                }</span> else<span class="cov8" title="1"> {
+                        log.Printf("Pipeline [%s]: event-triggered type active", pCfg.Name)
+                        go r.runEventPipeline(ctx, cp)
+                }</span>
+                <span class="cov8" title="1">started++</span>
+        }
+        <span class="cov8" title="1">return started, warnings</span>
+}
+
+// compile prepares the expr programs and templates so they don't re-compile on every event
+func (r *Runner) compile(cfg config.PipelineConfig) (*compiledPipeline, error) <span class="cov8" title="1">{
+        cp := &amp;compiledPipeline{
+                Config:     cfg,
+                Transforms: make([]transformProgram, 0, len(cfg.Transform)), // Initialize as slice
+                state:      make(map[string]any),                            // Initialize state during compilation
+                topicData:  make(map[string]map[string]any),                 // Initialize new map
+        }
+
+        // Setup Parser
+        if cfg.Parser != nil </span><span class="cov8" title="1">{
+                factory, ok := parser.Registry[cfg.Parser.Type]
+                if !ok </span><span class="cov8" title="1">{
+                        return nil, fmt.Errorf("unknown parser type: %s", cfg.Parser.Type)
+                }</span>
+                <span class="cov8" title="1">cp.Parser = factory()</span>
+        }
+
+        // Helper function for compiling expr programs
+        <span class="cov8" title="1">compileExprProgram := func(exprStr string) (*vm.Program, error) </span><span class="cov8" title="1">{
+                exprOpts := []expr.Option{
+                        expr.Env(map[string]any{}), // The environment will be passed at runtime
+                        expr.AllowUndefinedVariables(),
+                }
+                return expr.Compile(exprStr, exprOpts...)
+        }</span>
+
+        <span class="cov8" title="1">for _, transformation := range cfg.Transform </span><span class="cov8" title="1">{
+                var varName, exprStr string
+                for varName, exprStr = range transformation </span><span class="cov8" title="1">{
+                        if varName == "" || exprStr == "" </span><span class="cov0" title="0">{
+                                return nil, fmt.Errorf("invalid transform entry: variable name and expression must be non-empty")
+                        }</span>
+                        <span class="cov8" title="1">break</span> // We only expect one key-value pair per transform map
+                }
+                <span class="cov8" title="1">prog, err := compileExprProgram(exprStr)
+                if err != nil </span><span class="cov8" title="1">{
+                        return nil, fmt.Errorf("failed to compile transform '%s': %w", varName, err)
+                }</span>
+                <span class="cov8" title="1">cp.Transforms = append(cp.Transforms, transformProgram{VarName: varName, Program: prog})</span>
+        }
+
+        // Compile Sinks
+        <span class="cov8" title="1">var sinkConfigs []config.PipelineSinkConfig
+        if len(cfg.Sinks) &gt; 0 </span><span class="cov8" title="1">{
+                sinkConfigs = cfg.Sinks // V2 config places sinks directly under cron
+        }</span>
+
+        <span class="cov8" title="1">for _, sCfg := range sinkConfigs </span><span class="cov8" title="1">{
+                targetSink, ok := r.sinks[sCfg.Name]
+                if !ok </span><span class="cov8" title="1">{
+                        return nil, fmt.Errorf("sink not found: %s", sCfg.Name)
+                }</span>
+
+                <span class="cov8" title="1">cs := compiledSink{Name: sCfg.Name, Sink: targetSink, Format: sCfg.Format}
+
+                switch sCfg.Format </span>{
+                case "expr":<span class="cov8" title="1">
+                        exprOpts := []expr.Option{
+                                expr.Env(map[string]any{}),
+                                expr.AllowUndefinedVariables(),
+                        }
+
+                        prog, err := expr.Compile(sCfg.Spec, exprOpts...)
+                        if err != nil </span><span class="cov8" title="1">{
+                                return nil, fmt.Errorf("failed to compile sink expr '%s': %w", cs.Name, err)
+                        }</span>
+                        <span class="cov8" title="1">cs.ExprProg = prog</span>
+                case "template":<span class="cov8" title="1">
+                        fMap := template.FuncMap{
+                                "now": func(f string) string </span><span class="cov0" title="0">{ return time.Now().Format(f) }</span>,
+                        }
+
+                        <span class="cov8" title="1">tmpl, err := template.New(sCfg.Name).Funcs(fMap).Parse(sCfg.Spec)
+                        if err != nil </span><span class="cov8" title="1">{
+                                return nil, fmt.Errorf("failed to compile sink template '%s': %w", cs.Name, err)
+                        }</span>
+                        <span class="cov8" title="1">cs.Template = tmpl</span>
+                }
+
+                <span class="cov8" title="1">cp.Sinks = append(cp.Sinks, cs)</span>
+        }
+
+        <span class="cov8" title="1">return cp, nil</span>
+}
+
+// runEventPipeline listens to the bus and triggers processing for matching events
+func (r *Runner) runEventPipeline(ctx context.Context, cp *compiledPipeline) <span class="cov8" title="1">{
+        for _, topic := range cp.Config.Topics </span><span class="cov8" title="1">{
+                log.Printf("Pipeline [%s]: Subscribing to topic '%s'", cp.Config.Name, topic)
+
+                ch := r.bus.Subscribe(topic)
+
+                // Spawn a listener for each topic this pipeline cares about
+                go func(t string, topicChan &lt;-chan bus.Event) </span><span class="cov8" title="1">{
+                        for </span><span class="cov8" title="1">{
+                                select </span>{
+                                case &lt;-ctx.Done():<span class="cov8" title="1">
+                                        return</span>
+                                case event := &lt;-topicChan:<span class="cov8" title="1"> // Pass the topic 't'
+                                        state := r.updateStateFromEvent(cp, t, event) // Update state from event
+                                        if state != nil </span><span class="cov8" title="1">{
+                                                r.dispatchState(cp, state) // Dispatch the specific state snapshot
+                                        }</span>
+                                }
+                        }
+                }(topic, ch)
+        }
+}
+
+// runCronPipeline triggers on a schedule and gathers requested state
+func (r *Runner) runCronPipeline(ctx context.Context, cp *compiledPipeline) <span class="cov8" title="1">{
+        if cp.Config.Stateful </span><span class="cov8" title="1">{
+                // For stateful cron pipelines, we need to continuously consume events
+                // and update the pipeline's state. The cron job then dispatches this state.
+                for _, topic := range cp.Config.Topics </span><span class="cov8" title="1">{
+                        log.Printf("Pipeline [%s]: Subscribing to topic '%s' for state accumulation", cp.Config.Name, topic)
+                        ch := r.bus.Subscribe(topic)
+                        go func(topic string, topicChan &lt;-chan bus.Event) </span><span class="cov8" title="1">{
+                                for </span><span class="cov8" title="1">{
+                                        select </span>{
+                                        case &lt;-ctx.Done():<span class="cov8" title="1">
+                                                return</span>
+                                        case event := &lt;-topicChan:<span class="cov8" title="1">
+                                                // Process event to update the pipeline's state, no immediate dispatch
+                                                r.updateStateFromEvent(cp, topic, event)</span> // This handles Ack/Nack
+                                        }
+                                }
+                        }(topic, ch)
+                }
+
+                // The cron job now only triggers the dispatch of the accumulated state
+                <span class="cov8" title="1">s := gocron.NewScheduler(time.UTC)
+                s.CronWithSeconds(cp.Config.Schedule).Do(func() </span><span class="cov8" title="1">{
+                        r.dispatchAccumulatedState(cp)
+                }</span>)
+                <span class="cov8" title="1">s.StartAsync()
+                &lt;-ctx.Done()
+                s.Stop()
+                return</span> // Exit after setting up state accumulation and cron dispatch
+        }
+
+        // Original logic for stateless cron pipelines
+        // This part processes events that are available on the bus at the time of the cron tick.
+        <span class="cov8" title="1">var topicChannels []struct {
+                topic string
+                ch    &lt;-chan bus.Event
+        }
+        for _, topic := range cp.Config.Topics </span><span class="cov8" title="1">{
+                log.Printf("Pipeline [%s]: Subscribing to topic '%s'", cp.Config.Name, topic)
+                ch := r.bus.Subscribe(topic)
+                topicChannels = append(topicChannels, struct {
+                        topic string
+                        ch    &lt;-chan bus.Event
+                }{topic, ch})
+        }</span>
+
+        <span class="cov8" title="1">s := gocron.NewScheduler(time.UTC)
+        s.CronWithSeconds(cp.Config.Schedule).Do(func() </span><span class="cov8" title="1">{
+                for _, tc := range topicChannels </span><span class="cov8" title="1">{ // Iterate over topic-channel pairs
+                        select </span>{
+                        case event := &lt;-tc.ch:<span class="cov8" title="1"> // For stateless cron, process and dispatch each event individually
+                                state := r.updateStateFromEvent(cp, tc.topic, event) // Pass tc.topic
+                                if state != nil </span><span class="cov8" title="1">{
+                                        r.dispatchState(cp, state)
+                                }</span>
+                        case &lt;-time.After(10 * time.Millisecond):<span class="cov8" title="1"></span>
+                                // No event received on this topic during this cron tick, continue to next topic
+                        }
+                }
+        })
+
+        <span class="cov8" title="1">s.StartAsync()
+        &lt;-ctx.Done()
+        s.Stop()</span>
+}
+
+// updateStateFromEvent processes an incoming event and updates the pipeline's state.
+// It returns a snapshot of the state for immediate dispatch if stateless or a stateful event pipeline,
+// or nil if it's a stateful cron pipeline (as dispatch happens on cron tick).
+func (r *Runner) updateStateFromEvent(cp *compiledPipeline, eventTopic string, event bus.Event) map[string]any <span class="cov8" title="1">{
+        var parsedEventData map[string]any
+
+        // 1. EXTRACT: Parse raw payload into variables
+        if cp.Parser != nil </span><span class="cov8" title="1">{
+                extracted, err := cp.Parser.Parse(event.Payload, cp.Config.Parser.Vars)
+                if err != nil </span><span class="cov8" title="1">{
+                        log.Printf("Parse error in pipeline '%s' for topic '%s': %v", cp.Config.Name, eventTopic, err)
+                        event.Nack() // Nack if parsing fails
+                        return nil
+                }</span>
+                <span class="cov8" title="1">parsedEventData = extracted</span>
+        } else<span class="cov8" title="1"> {
+                // If no parser, try to unmarshal raw payload as JSON into a generic "payload" variable
+                var genericPayload map[string]any
+                if err := json.Unmarshal(event.Payload, &amp;genericPayload); err != nil </span><span class="cov0" title="0">{
+                        log.Printf("Failed to unmarshal event payload as JSON in pipeline '%s' for topic '%s': %v", cp.Config.Name, eventTopic, err)
+                        event.Nack() // Nack if we can't parse the payload at all
+                        return nil
+                }</span>
+                <span class="cov8" title="1">if genericPayload == nil </span><span class="cov0" title="0">{
+                        genericPayload = make(map[string]any)
+                }</span>
+                <span class="cov8" title="1">parsedEventData = genericPayload</span>
+        }
+
+        <span class="cov8" title="1">if parsedEventData == nil </span><span class="cov0" title="0">{
+                parsedEventData = make(map[string]any)
+        }</span>
+
+        <span class="cov8" title="1">cp.stateLock.Lock()
+        defer cp.stateLock.Unlock()
+
+        // Prepare environment for transforms
+        var transformEnv map[string]any
+        if cp.Config.Stateful </span><span class="cov8" title="1">{
+                // Update topic-specific data store so it's available via topicName.variableName in transforms
+                cp.topicData[eventTopic] = parsedEventData
+                transformEnv = maps.Clone(cp.state) // Start with pipeline-level accumulated state
+                // Inject all known topic data into the transform environment
+                for t, data := range cp.topicData </span><span class="cov8" title="1">{
+                        transformEnv[t] = data
+                }</span>
+        } else<span class="cov8" title="1"> {
+                transformEnv = make(map[string]any)
+                // For stateless, only the current topic's data is available nested
+                transformEnv[eventTopic] = parsedEventData
+        }</span>
+        <span class="cov8" title="1">maps.Copy(transformEnv, parsedEventData) // Merge current event's parsed data into transformEnv
+
+        // 2. TRANSFORM: Run expr formulas
+        for _, ot := range cp.Transforms </span><span class="cov8" title="1">{ // Iterate over ordered slice
+                result, err := expr.Run(ot.Program, transformEnv)
+                if err != nil </span><span class="cov8" title="1">{
+                        log.Printf("Transform error (%s) in '%s' for topic '%s': %v", ot.VarName, cp.Config.Name, eventTopic, err)
+                        // Continue even if transform fails, as other transforms might succeed
+                        // and we don't want to Nack the event for a transform error.
+                        continue</span>
+                }
+                <span class="cov8" title="1">transformEnv[ot.VarName] = result</span>
+        }
+        <span class="cov8" title="1">event.Ack() // Acknowledge event after successfully updating state
+
+        if cp.Config.Stateful </span><span class="cov8" title="1">{
+                // Update pipeline's accumulated state (cp.state) with results from transforms
+                // Only update variables that are explicitly defined in transforms.
+                for _, ot := range cp.Transforms </span><span class="cov8" title="1">{
+                        if val, ok := transformEnv[ot.VarName]; ok </span><span class="cov8" title="1">{
+                                cp.state[ot.VarName] = val
+                        }</span>
+                }
+        }
+
+        // Decide what to return for dispatch
+        <span class="cov8" title="1">if cp.Config.Type == "cron" &amp;&amp; cp.Config.Stateful </span><span class="cov8" title="1">{
+                // Stateful cron pipelines dispatch on cron tick, not immediately after event
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">var dispatchEnv map[string]any
+
+        if !cp.Config.Stateful </span><span class="cov8" title="1">{
+                // Stateless (event or cron): return parsed event data at root, transform results, and topic data.
+                dispatchEnv = make(map[string]any)
+                // 1. Add parsed event data at the root for direct access by current pipeline's sinks/expr
+                maps.Copy(dispatchEnv, parsedEventData)
+
+                // 2. Add transform results, potentially overwriting parsed data if var names clash
+                for _, ot := range cp.Transforms </span><span class="cov8" title="1">{ // This loop is skipped if no transforms
+                        if val, ok := transformEnv[ot.VarName]; ok </span><span class="cov8" title="1">{
+                                dispatchEnv[ot.VarName] = val
+                        }</span>
+                }
+                // 3. Add the full parsed event data nested under its topic name for downstream pipelines
+                <span class="cov8" title="1">dispatchEnv[eventTopic] = parsedEventData
+                return dispatchEnv</span>
+        } else<span class="cov8" title="1"> {
+                // Stateful event (or cron fallback): return full accumulated state
+                dispatchEnv = maps.Clone(cp.state) // Start with pipeline-level accumulated state
+                for topic, data := range cp.topicData </span><span class="cov8" title="1">{
+                        dispatchEnv[topic] = data
+                }</span>
+        }
+        <span class="cov8" title="1">return dispatchEnv</span>
+}
+
+// dispatchAccumulatedState dispatches the current accumulated state of a pipeline.
+// It's typically called by cron jobs or after an event in event-driven pipelines.
+func (r *Runner) dispatchAccumulatedState(cp *compiledPipeline) <span class="cov8" title="1">{
+        cp.stateLock.Lock()
+        dispatchEnv := maps.Clone(cp.state) // Start with pipeline-level accumulated state
+        // Add topic-specific data as nested maps
+        for topic, data := range cp.topicData </span><span class="cov8" title="1">{
+                dispatchEnv[topic] = data
+        }</span>
+        <span class="cov8" title="1">cp.stateLock.Unlock()
+
+        r.dispatchState(cp, dispatchEnv)</span>
+}
+
+// dispatchState handles the routing of a state snapshot to the bus or configured sinks
+func (r *Runner) dispatchState(cp *compiledPipeline, state map[string]any) <span class="cov8" title="1">{
+        if state == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">if cp.Config.Stateful </span><span class="cov8" title="1">{
+                cp.dispatchMu.Lock()
+                defer cp.dispatchMu.Unlock()
+        }</span>
+
+        <span class="cov8" title="1">if len(cp.Sinks) == 0 </span><span class="cov8" title="1">{
+                serializedState, _ := json.Marshal(state)
+                r.bus.Publish(cp.Config.Name, serializedState)
+                return
+        }</span>
+        <span class="cov8" title="1">r.dispatchToSinks(cp, state)</span>
+}
+
+// dispatchToSinks is the shared formatter logic
+func (r *Runner) dispatchToSinks(cp *compiledPipeline, state map[string]any) <span class="cov8" title="1">{
+        for _, cs := range cp.Sinks </span><span class="cov8" title="1">{
+                var outputBytes []byte
+
+                if cs.Format == "expr" </span><span class="cov8" title="1">{
+                        result, err := expr.Run(cs.ExprProg, state)
+                        if err != nil </span><span class="cov0" title="0">{
+                                log.Printf("Sink expr error [%s]: %v", cs.Name, err)
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">outputBytes, _ = json.Marshal(result)</span>
+
+                } else<span class="cov8" title="1"> if cs.Format == "template" </span><span class="cov8" title="1">{
+                        var buf bytes.Buffer
+                        if err := cs.Template.Execute(&amp;buf, state); err != nil </span><span class="cov0" title="0">{
+                                log.Printf("Sink template error [%s]: %v", cs.Name, err)
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">outputBytes = buf.Bytes()</span>
+                } else<span class="cov8" title="1"> {
+                        // Default to sending the entire state as JSON if no format is specified
+                        outputBytes, _ = json.Marshal(state)
+                }</span>
+
+                <span class="cov8" title="1">if err := cs.Sink.Send(outputBytes); err != nil </span><span class="cov8" title="1">{
+                        log.Printf("Sink Send error [%s]: %v", cs.Name, err)
+                }</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package bus
+
+import (
+        "fmt"
+
+        eventBus "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/sink"
+        "github.com/mitchellh/mapstructure"
+)
+
+type bus struct {
+        bus    eventBus.Bus
+        params busParams
+}
+
+type busParams struct {
+        Topic string `mapstructure:"topic"`
+}
+
+// Ensure bus implements sink.Sink
+var _ sink.Sink = (*bus)(nil)
+
+func init() <span class="cov8" title="1">{
+        sink.Registry.Add("bus", New)
+}</span>
+
+func New(params any, eventBus eventBus.Bus) (sink.Sink, error) <span class="cov8" title="1">{
+        var opt busParams
+        if err := mapstructure.Decode(params, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to decode bus params: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if opt.Topic == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("bus requires a topic")
+        }</span>
+
+        <span class="cov8" title="1">return &amp;bus{bus: eventBus, params: opt}, nil</span>
+}
+
+func (b *bus) Send(data []byte) error <span class="cov8" title="1">{
+        b.bus.Publish(b.params.Topic, data)
+        return nil
+}</span>
+
+func (b *bus) Close() error <span class="cov0" title="0">{
+        // No resources to clean up for the bus sink
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package gotify
+
+import (
+        "bytes"
+        "encoding/json"
+        "fmt"
+        "html/template"
+        "log"
+        "net/http"
+        "net/url"
+        "time"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/sink"
+        "github.com/mitchellh/mapstructure"
+)
+
+const defaultTimeout = 5 * time.Second
+
+type gotifyParams struct {
+        URL      string `mapstructure:"url"`
+        Token    string `mapstructure:"token"`
+        Title    string `mapstructure:"title"`
+        Priority int    `mapstructure:"priority"`
+}
+
+type gotifySink struct {
+        params gotifyParams
+        client *http.Client
+}
+
+var _ sink.Sink = (*gotifySink)(nil)
+
+func init() <span class="cov8" title="1">{
+        sink.Registry.Add("gotify", New)
+}</span>
+
+func reformatTitle(in string) (string, error) <span class="cov8" title="1">{
+        fMap := template.FuncMap{
+                "now": func(f string) string </span><span class="cov8" title="1">{ return time.Now().Format(f) }</span>,
+        }
+
+        <span class="cov8" title="1">tmpl, err := template.New("title").Funcs(fMap).Parse(in)
+        if err != nil </span><span class="cov8" title="1">{
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">var buf string
+        title := bytes.NewBufferString(buf)
+
+        // Run the template to verify the output.
+        err = tmpl.Execute(title, nil)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">return title.String(), nil</span>
+}
+
+func New(params any, _ bus.Bus) (sink.Sink, error) <span class="cov8" title="1">{
+        var opt gotifyParams
+        if err := mapstructure.Decode(params, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to decode gotify params: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if opt.URL == "" || opt.Token == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("gotify sink: url and token are required fields")
+        }</span>
+
+        <span class="cov8" title="1">return &amp;gotifySink{
+                params: opt,
+                client: &amp;http.Client{Timeout: defaultTimeout},
+        }, nil</span>
+}
+
+func (s *gotifySink) Send(b []byte) error <span class="cov8" title="1">{
+        // Wrap the incoming bytes (the message) into Gotify's expected JSON format
+        payload := map[string]interface{}{
+                "message":  string(b),
+                "title":    s.params.Title,
+                "priority": s.params.Priority,
+        }
+
+        title := s.params.Title
+        if title == "" </span><span class="cov8" title="1">{
+                title = "Siphon Alert"
+        }</span> else<span class="cov8" title="1"> {
+                if formatted, err := reformatTitle(title); err != nil </span><span class="cov0" title="0">{
+                        log.Printf("Failed to reformat gotify title: %v", err)
+                }</span> else<span class="cov8" title="1"> {
+                        title = formatted
+                }</span>
+        }
+        <span class="cov8" title="1">payload["title"] = title
+
+        jsonPayload, _ := json.Marshal(payload)
+        targetURL, err := url.JoinPath(s.params.URL, "message")
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to construct target URL: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">req, err := http.NewRequest(http.MethodPost, targetURL, bytes.NewReader(jsonPayload))
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">req.Header.Set("Content-Type", "application/json")
+        req.Header.Set("X-Gotify-Key", s.params.Token)
+
+        resp, err := s.client.Do(req)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("gotify request failed: %w", err)
+        }</span>
+        <span class="cov8" title="1">defer resp.Body.Close()
+
+        if resp.StatusCode != http.StatusOK </span><span class="cov8" title="1">{
+                return fmt.Errorf("gotify returned non-200 status: %d", resp.StatusCode)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *gotifySink) Close() error <span class="cov0" title="0">{ // No persistent connections to close for the gotify sink
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package hass
+
+import (
+        "crypto/tls"
+        "encoding/json"
+        "fmt"
+        "log"
+        "strings"
+        "time"
+
+        paho "github.com/eclipse/paho.mqtt.golang"
+        "github.com/mekops-labs/siphon/internal/utils"
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/sink"
+        "github.com/mitchellh/mapstructure"
+)
+
+type hassParams struct {
+        URL  string `mapstructure:"url"`
+        User string `mapstructure:"user"`
+        Pass string `mapstructure:"pass"`
+
+        // Home Assistant Discovery specifics
+        DiscoveryPrefix   string `mapstructure:"discovery_prefix"`
+        Component         string `mapstructure:"component"`
+        NodeID            string `mapstructure:"node_id"`
+        ObjectID          string `mapstructure:"object_id"`
+        Name              string `mapstructure:"name"`
+        DeviceClass       string `mapstructure:"device_class"`
+        StateClass        string `mapstructure:"state_class"`
+        UnitOfMeasurement string `mapstructure:"unit_of_measurement"`
+        ValueTemplate     string `mapstructure:"value_template"`
+        Icon              string `mapstructure:"icon"`
+        AvailabilityTopic string `mapstructure:"availability_topic"`
+
+        // Device Automation (Triggers)
+        TriggerType string `mapstructure:"trigger_type"` // e.g., "button_short_press"
+        Subtype     string `mapstructure:"subtype"`      // e.g., "button_1"
+        Payload     string `mapstructure:"payload"`      // optional: HA only fires trigger on exact match
+}
+type hassSink struct {
+        params            hassParams
+        client            paho.Client
+        stateTopic        string
+        availabilityTopic string
+}
+
+// Ensure hassSink implements sink.Sink
+v</span>ar _ sink.Sink = (*hassSink)(nil)
+
+func init() <span class="cov8" title="1">{
+        sink.Registry.Add("hass", New)
+}</span>
+</span>
+fu</span>nc New(params any, _ bus.Bus) (sink.Sink, error) <span class="cov8" title="1">{
+        var opt hassParams
+        if err := mapstructure.Decode(params, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to decode hass sink params: %w", err)
+        }</span></span>
+
+</span>        <span class="cov0" title="0">// Apply Defaults
+</span>        if opt.URL == "" {
+                </span></span>return nil, fmt.Errorf("hass sink requires an mqtt url")
+        }</span>
+</span>        if opt.ObjectID == "" {
+                </span></span>return nil, fmt.Errorf("hass sink requires an object_id")
+        }</span>
+</span>        if opt.DiscoveryPrefix == "" {
+                </span></span>opt.DiscoveryPrefix = "homeassistant"
+        }</span>
+</span>        if opt.Component == "" {
+                </span></span>opt.Component = "sensor"
+        }</span>
+
+        <span class="cov0" title="0">// Validate Device Automation
+        if opt.Component == </span>"device_automation" </span>{
+                if opt.TriggerType == "" {
+                </span></span>        return nil, fmt.Errorf("device_automation requires a trigger_type")
+                }</span>
+        }
+
+        if opt.Name == "" {
+                opt.Name = "Siphon " + strings.Title(strings.ReplaceAll(opt.ObjectID, "_", " "))
+        }
+
+        // Construct Topics
+</span></span></span>        baseTopic := fmt.Sprintf("%s/%s", opt.DiscoveryPrefix, opt.Component)
+        i</span>f opt.NodeID != "" </span><span class="cov0" title="0">{
+                baseTopic = fmt.Sprintf("%s/%s", baseTopic, opt.NodeID)
+        }</span>
+        <span class="cov0" title="0">baseTopic = fmt.Sprintf("%s/%s", baseTopic, opt.ObjectID)
+
+        configTopic := baseTopic + "/config"
+        stateTopic := baseTopic + "/state"
+        if opt.Component == "device_automation" {
+                stateTopic = baseTopic + "/action"
+        }
+
+        // Default to a sub-topic for availability if not explicitly provided
+        availabilityTopic := opt.AvailabilityTopic
+        if availabilityTopic == "" &amp;&amp; opt.Component != "device_automation" {
+                availabilityTopic = baseTopic + "/availability"
+        }
+        // Build the Discovery Config Payload
+        var configPayload map[string]interface{}
+
+        if opt.Component == "devi</span></span></span></span></span></span></span></span></span>ce_automation" </span>{
+                configPayload = map[string]interface{}{
+                </span>        "automation_type": "trigger",
+                        "type":            opt.TriggerType,
+                        "topic":           stateTopic,
+                        "device": map[string]interface{}{
+                                "identifiers":  []string{"siphon_etl_engine"},
+                                "name":         "Siphon ETL Engine",
+                                "manufacturer": "Mekops Labs",
+                                "model":        "Siphon V2",
+                        },
+                }
+                if opt.Subtype != "" </span></span></span></span></span></span></span>{
+</span>                        configPayload["subtype"] = opt.Subtype
+                </span>}</span>
+                <span class="cov0" title="0">if opt.Payload != "" </span><span class="cov0" title="0">{
+                        configPayload["payload"] = opt.Payload
+                }</span>
+</span>        } else {
+                </span>configPayload = map[string]interface{}{
+                        "name":                  opt.Name,
+                        "state_topic":           stateTopic,
+                        "availability_topic":    availabilityTopic,
+                        "payload_available":     "online",
+                        "payload_not_available": "offline",
+                        "unique_id":             fmt.Sprintf("siphon_%s", opt.ObjectID),
+                        "device": map[string]interface{}{
+                                "identifiers":  []string{"siphon_etl_engine"},
+                                "name":         "Siphon ETL Engine",
+                                "manufacturer": "Mekops Labs",
+                                "model":        "Siphon V2",
+                        },
+                }
+        }</span></span></span></span></span>
+        // Add optional fields
+        if opt.DeviceClass != "" {
+                configPayload["device_class"] = opt.DeviceClass
+        }
+        if opt.StateClass != "" {
+                configPayload["state_class"] = opt.StateClass
+        }
+        if opt.UnitOfMeasurement != "" {
+</span></span></span></span></span></span>                configPayload["unit_of_measurement"] = opt.UnitOfMeasurement
+        }</span>
+        if opt.ValueTemplate != "" {
+                configPayload["value_template"] = opt.ValueTemplate
+        }
+        if opt.Icon != "" {
+                configPayload["icon"] = opt.Icon
+        }</span></span></span></span></span>
+
+        <span class="cov0" title="0">configBytes, err := json.Marshal(configPayload)
+</span>        if err != nil </span></span></span></span></span></span>{
+                </span>return nil, fmt.Errorf("failed to marshal hass discovery config: %w", err)
+        }</span>
+
+        // Setup MQTT Client
+        opts := paho.NewClientOptions()
+</span>        opts.AddBroker(opt.URL)
+        opts.SetClientID("siphon-hass-sink-" + utils.RandomString(5))
+
+        if opt.User != "" </span></span></span>{
+                </span>opts.SetUsername(opt.User)
+        }</span>
+        <span class="cov0" title="0">if opt.Pass != "" </span>{
+                opts.SetPassword(opt.Pass)
+        }
+
+        opts.SetAutoReconnect(true)
+        opts.S</span></span></span></span></span></span>etConnectRetry(true)
+        opts.SetConnectRetryInterval(5 * time.Second)
+        opts.SetTLSConfig(&amp;tls.Config{InsecureSkipVerify: true})
+
+        if availabilityTopic != "" </span></span><span class="cov8" title="1">{
+                opts.SetWill(availabilityTopic, "offline", 1, true)
+        }</span>
+
+        // OnConnect Callback
+        <span class="cov8" title="1">opts.OnConnect = func(client paho.Client) </span><span class="cov0" title="0">{
+                log.Printf("HASS Sink connected. Publishing auto-discovery for '%s'", opt.ObjectID)
+
+                // 1. Publish Discovery Config
+                client.Publish(configTopic, 1, true, configBytes)
+
+                // 2. Publish Birth Message (Online)
+                if availabilityTopic != "" </span></span>{
+</span>                        client.Publish(availabilityTopic, 1, true, []byte("online"))
+                }</span>
+</span>        }
+        <span class="cov8" title="1">opts.OnConnectionLost = func(client paho.Client, err error) </span><span class="cov0" title="0">{
+                log.Printf("HASS Sink MQTT connection lost: %v", err)
+        }</span>
+</span>
+        client := paho.NewClient(opts)
+        token := client.Connect()
+        if !token.WaitTimeout(2 * time.Second) {
+                </span></span>return nil, fmt.Errorf("hass sink timed out connecting to mqtt")
+        }</span>
+</span>        <span class="cov0" title="0">if err := token.Error(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("hass sink failed to connect to mqtt: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return &amp;hassSink{
+                params:            opt,
+                client:            client,
+                stateTopic:        stateTopic,
+                availabilityTopic: availabilityTopic,
+        }, nil</span>
+}
+
+func (s *hassSink) Send(b []byte) error <span class="cov8" title="1">{
+        if !s.client.IsConnected() </span><span class="cov0" title="0">{
+                return fmt.Errorf("hass sink is not connected to the broker")
+        }</span>
+
+        // Optional: You could update the availability topic here just to be safe,
+        // but the OnConnect birth message combined with LWT usually handles this perfectly.
+
+        <span class="cov8" title="1">token := s.client.Publish(s.stateTopic, 0, false, b)
+        token.Wait()
+
+        if token.Error() != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("hass sink publish failed: %w", token.Error())
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *hassSink) Close() error <span class="cov8" title="1">{
+        if s.client != nil &amp;&amp; s.client.IsConnected() </span><span class="cov8" title="1">{
+                log.Printf("HASS Sink [%s]: Closing connection", s.params.ObjectID)
+                if s.availabilityTopic != "" </span><span class="cov8" title="1">{
+                        log.Printf("HASS Sink [%s]: Sending offline message", s.params.ObjectID)
+                        // Explicitly publish offline message so HA updates immediately
+                        s.client.Publish(s.availabilityTopic, 1, true, "offline").Wait()
+                }</span>
+                <span class="cov8" title="1">s.client.Disconnect(250)</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package iotplotter
+
+import (
+        "bytes"
+        "fmt"
+        "net/http"
+        "net/url"
+        "time"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/sink"
+        "github.com/mitchellh/mapstructure"
+)
+
+const (
+        defaultTimeout = 10 * time.Second
+        defaultURL     = "https://iotplotter.com"
+)
+
+type plotterParams struct {
+        URL    string `mapstructure:"url"`
+        ApiKey string `mapstructure:"apikey"`
+        Feed   string `mapstructure:"feed"`
+}
+
+type plotterSink struct {
+        params plotterParams
+        client *http.Client
+}
+
+// Ensure plotterSink implements sink.Sink
+var _ sink.Sink = (*plotterSink)(nil)
+
+func init() <span class="cov8" title="1">{
+        sink.Registry.Add("iotplotter", New)
+}</span>
+
+func New(params any, _ bus.Bus) (sink.Sink, error) <span class="cov8" title="1">{
+        var opt plotterParams
+        if err := mapstructure.Decode(params, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to decode iotplotter params: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if opt.URL == "" </span><span class="cov8" title="1">{
+                opt.URL = defaultURL
+        }</span>
+        <span class="cov8" title="1">if opt.ApiKey == "" || opt.Feed == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("iotplotter requires both apikey and feed")
+        }</span>
+
+        <span class="cov8" title="1">return &amp;plotterSink{
+                params: opt,
+                client: &amp;http.Client{Timeout: defaultTimeout},
+        }, nil</span>
+}
+
+func (s *plotterSink) Send(b []byte) error <span class="cov8" title="1">{
+        // IoTPlotter v2 API endpoint format
+        targetURL, err := url.JoinPath(s.params.URL, "api", "v2", "feed", s.params.Feed)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to construct target URL: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">req, err := http.NewRequest(http.MethodPost, targetURL, bytes.NewReader(b))
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">req.Header.Set("Content-Type", "application/json")
+        req.Header.Set("api-key", s.params.ApiKey)
+
+        resp, err := s.client.Do(req)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("iotplotter request failed: %w", err)
+        }</span>
+        <span class="cov8" title="1">defer resp.Body.Close()
+
+        if resp.StatusCode &lt; 200 || resp.StatusCode &gt;= 300 </span><span class="cov0" title="0">{
+                return fmt.Errorf("iotplotter returned non-2xx status: %d", resp.StatusCode)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *plotterSink) Close() error <span class="cov0" title="0">{ // No persistent connections to close for the iotplotter sink
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package mqtt
+
+import (
+        "crypto/tls"
+        "fmt"
+        "log"
+        "time"
+
+        paho "github.com/eclipse/paho.mqtt.golang" // Aliased to paho to avoid package name conflicts
+        "github.com/mekops-labs/siphon/internal/utils"
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/sink"
+        "github.com/mitchellh/mapstructure"
+)
+
+type mqttParams struct {
+        URL      string `mapstructure:"url"`
+        User     string `mapstructure:"user"`
+        Pass     string `mapstructure:"pass"`
+        Topic    string `mapstructure:"topic"`
+        QoS      byte   `mapstructure:"qos"`
+        Retained bool   `mapstructure:"retained"`
+}
+
+type mqttSink struct {
+        params mqttParams
+        client paho.Client
+}
+
+// Ensure mqttSink implements sink.Sink
+var _ sink.Sink = (*mqttSink)(nil)
+
+func init() <span class="cov8" title="1">{
+        sink.Registry.Add("mqtt", New)
+}</span>
+
+func New(params any, _ bus.Bus) (sink.Sink, error) <span class="cov8" title="1">{
+        var opt mqttParams
+        if err := mapstructure.Decode(params, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to decode mqtt sink params: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if opt.URL == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("mqtt sink requires a url")
+        }</span>
+        <span class="cov8" title="1">if opt.Topic == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("mqtt sink requires a topic")
+        }</span>
+
+        <span class="cov8" title="1">opts := paho.NewClientOptions()
+        opts.AddBroker(opt.URL)
+        opts.SetClientID("siphon-sink-" + utils.RandomString(5))
+
+        if opt.User != "" </span><span class="cov0" title="0">{
+                opts.SetUsername(opt.User)
+        }</span>
+        <span class="cov8" title="1">if opt.Pass != "" </span><span class="cov0" title="0">{
+                opts.SetPassword(opt.Pass)
+        }</span>
+
+        <span class="cov8" title="1">opts.SetAutoReconnect(true)
+        opts.SetConnectRetry(true)
+        opts.SetConnectRetryInterval(5 * time.Second)
+        // Match collector's TLS setup for local SSL brokers if needed
+        opts.SetTLSConfig(&amp;tls.Config{InsecureSkipVerify: true})
+
+        opts.OnConnect = func(client paho.Client) </span><span class="cov0" title="0">{
+                log.Printf("MQTT Sink connected to broker: %s", opt.URL)
+        }</span>
+        <span class="cov8" title="1">opts.OnConnectionLost = func(client paho.Client, err error) </span><span class="cov0" title="0">{
+                log.Printf("MQTT Sink connection lost: %v", err)
+        }</span>
+
+        <span class="cov8" title="1">client := paho.NewClient(opts)
+        token := client.Connect()
+        if !token.WaitTimeout(2 * time.Second) </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("mqtt sink timed out connecting to mqtt")
+        }</span>
+        <span class="cov0" title="0">if err := token.Error(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("mqtt sink failed to connect: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return &amp;mqttSink{
+                params: opt,
+                client: client,
+        }, nil</span>
+}
+
+func (s *mqttSink) Send(b []byte) error <span class="cov8" title="1">{
+        if !s.client.IsConnected() </span><span class="cov0" title="0">{
+                return fmt.Errorf("mqtt sink is not connected to the broker")
+        }</span>
+
+        // Publish the raw bytes directly to the topic
+        <span class="cov8" title="1">token := s.client.Publish(s.params.Topic, s.params.QoS, s.params.Retained, b)
+        token.Wait()
+
+        if token.Error() != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("mqtt sink publish failed: %w", token.Error())
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *mqttSink) Close() error <span class="cov8" title="1">{
+        if s.client != nil &amp;&amp; s.client.IsConnected() </span><span class="cov8" title="1">{
+                log.Printf("MQTT Sink: Disconnecting from broker %s", s.params.URL)
+                s.client.Disconnect(250) // Wait 250ms to ensure pending messages are sent
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package ntfy
+
+import (
+        "bytes"
+        "fmt"
+        "log"
+        "net/http"
+        "net/url"
+        "text/template"
+        "time"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/sink"
+        "github.com/mitchellh/mapstructure"
+)
+
+const defaultTimeout = 5 * time.Second
+
+type ntfyParams struct {
+        URL      string `mapstructure:"url"`
+        Topic    string `mapstructure:"topic"`
+        Token    string `mapstructure:"token"`
+        Title    string `mapstructure:"title"`
+        Priority int    `mapstructure:"priority"`
+}
+
+type ntfySink struct {
+        params ntfyParams
+        client *http.Client
+}
+
+// Ensure ntfySink implements sink.Sink
+var _ sink.Sink = (*ntfySink)(nil)
+
+func init() <span class="cov8" title="1">{
+        sink.Registry.Add("ntfy", New)
+}</span>
+
+func reformatTitle(in string) (string, error) <span class="cov8" title="1">{
+        fMap := template.FuncMap{
+                "now": func(f string) string </span><span class="cov8" title="1">{ return time.Now().Format(f) }</span>,
+        }
+
+        <span class="cov8" title="1">tmpl, err := template.New("title").Funcs(fMap).Parse(in)
+        if err != nil </span><span class="cov8" title="1">{
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">var buf string
+        title := bytes.NewBufferString(buf)
+
+        // Run the template to verify the output.
+        err = tmpl.Execute(title, nil)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">return title.String(), nil</span>
+}
+
+func New(params any, _ bus.Bus) (sink.Sink, error) <span class="cov8" title="1">{
+        var opt ntfyParams
+        if err := mapstructure.Decode(params, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to decode ntfy sink params: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if opt.URL == "" || opt.Topic == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("ntfy sink: url and topic are required fields")
+        }</span>
+
+        <span class="cov8" title="1">if opt.Priority &lt; 1 || opt.Priority &gt; 5 </span><span class="cov8" title="1">{
+                opt.Priority = 3
+        }</span>
+
+        <span class="cov8" title="1">return &amp;ntfySink{
+                params: opt,
+                client: &amp;http.Client{Timeout: defaultTimeout},
+        }, nil</span>
+}
+
+func (s *ntfySink) Send(b []byte) error <span class="cov8" title="1">{
+        targetURL, err := url.JoinPath(s.params.URL, s.params.Topic)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to construct target URL: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">req, err := http.NewRequest(http.MethodPost, targetURL, bytes.NewReader(b))
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        // Add headers based on config
+        <span class="cov8" title="1">if s.params.Token != "" </span><span class="cov8" title="1">{
+                req.Header.Set("Authorization", "Bearer "+s.params.Token)
+        }</span>
+        <span class="cov8" title="1">if s.params.Title != "" </span><span class="cov8" title="1">{
+                formattedTitle, err := reformatTitle(s.params.Title)
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Printf("Failed to reformat ntfy title: %v", err)
+                        formattedTitle = s.params.Title // Fallback to original title if formatting fails
+                }</span>
+                <span class="cov8" title="1">req.Header.Set("Title", formattedTitle)</span>
+        }
+        <span class="cov8" title="1">if s.params.Priority &gt; 0 </span><span class="cov8" title="1">{
+                req.Header.Set("Priority", fmt.Sprintf("%d", s.params.Priority))
+        }</span>
+
+        <span class="cov8" title="1">resp, err := s.client.Do(req)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("ntfy request failed: %w", err)
+        }</span>
+        <span class="cov8" title="1">defer resp.Body.Close()
+
+        if resp.StatusCode &lt; 200 || resp.StatusCode &gt;= 300 </span><span class="cov8" title="1">{
+                return fmt.Errorf("ntfy returned non-2xx status: %d", resp.StatusCode)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *ntfySink) Close() error <span class="cov0" title="0">{ // No persistent connections to close for the ntfy sink
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package sink
+
+import "github.com/mekops-labs/siphon/pkg/bus"
+
+type Sink interface {
+        Send(b []byte) error
+        Close() error
+}
+
+type SinkCfg struct {
+        Name string
+        Type string
+        Spec string
+}
+
+type Init func(params any, eventBus bus.Bus) (Sink, error)
+type registry map[string]Init
+
+var Registry = make(registry)
+
+func (s registry) Add(name string, constructor Init) <span class="cov8" title="1">{
+        s[name] = constructor
+}</span>
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package stdout
+
+import (
+        "fmt"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/sink"
+)
+
+type stdout struct{}
+
+var _ sink.Sink = (*stdout)(nil)
+
+func init() <span class="cov8" title="1">{
+        sink.Registry.Add("stdout", New)
+}</span>
+
+func New(_ any, _ bus.Bus) (sink.Sink, error) <span class="cov8" title="1">{
+        return &amp;stdout{}, nil
+}</span>
+
+func (*stdout) Send(b []byte) error <span class="cov8" title="1">{
+        fmt.Println(string(b))
+        return nil
+}</span>
+
+func (*stdout) Close() error <span class="cov0" title="0">{
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package windy
+
+import (
+        "encoding/json"
+        "fmt"
+        "log"
+        "net/http"
+        "net/url"
+        "time"
+
+        "github.com/mekops-labs/siphon/pkg/bus"
+        "github.com/mekops-labs/siphon/pkg/sink"
+        "github.com/mitchellh/mapstructure"
+)
+
+var (
+        windyProto = "https"
+        windyHost  = "stations.windy.com"
+        windyPath  = "/api/v2/observation/update"
+)
+
+type windyParams struct {
+        Password string `mapstructure:"password"` // Station Password
+        ID       any    `mapstructure:"id"`       // Station ID
+}
+
+type windySink struct {
+        params windyParams
+        client *http.Client
+}
+
+// Ensure windySink implements sink.Sink
+var _ sink.Sink = (*windySink)(nil)
+
+func init() <span class="cov8" title="1">{
+        sink.Registry.Add("windy", New)
+}</span>
+
+func New(params any, _bus bus.Bus) (sink.Sink, error) <span class="cov8" title="1">{
+        var opt windyParams
+        if err := mapstructure.Decode(params, &amp;opt); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to decode windy params: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if opt.Password == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("windy requires a station password")
+        }</span>
+
+        <span class="cov8" title="1">if opt.ID == nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("windy requires a station id")
+        }</span>
+
+        <span class="cov8" title="1">return &amp;windySink{
+                params: opt,
+                client: &amp;http.Client{Timeout: 10 * time.Second},
+        }, nil</span>
+}
+
+func (s *windySink) Send(b []byte) error <span class="cov8" title="1">{
+        var payload map[string]interface{}
+        if err := json.Unmarshal(b, &amp;payload); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("windy sink failed to parse incoming payload: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">query := url.Values{}
+
+        query.Add("station", fmt.Sprintf("%v", s.params.ID))
+
+        for key, val := range payload </span><span class="cov8" title="1">{
+                query.Add(key, fmt.Sprintf("%v", val))
+        }</span>
+
+        <span class="cov8" title="1">targetURL := url.URL{
+                Scheme:   windyProto,
+                Host:     windyHost,
+                Path:     windyPath,
+                RawQuery: query.Encode(),
+        }
+
+        req, err := http.NewRequest(http.MethodGet, targetURL.String(), nil)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">req.Header.Set("Authorization", "Bearer "+s.params.Password)
+
+        resp, err := s.client.Do(req)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("windy request failed: %w", err)
+        }</span>
+        <span class="cov8" title="1">defer resp.Body.Close()
+
+        if resp.StatusCode &lt; 200 || resp.StatusCode &gt;= 300 </span><span class="cov0" title="0">{
+                return fmt.Errorf("windy returned non-2xx status: %d", resp.StatusCode)
+        }</span> else<span class="cov8" title="1"> {
+                log.Printf("Successfully sent data to Windy for station %s: %s", s.params.ID, targetURL.String())
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *windySink) Close() error <span class="cov0" title="0">{ // No persistent connections to close for the windy sink
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package main
+
+import (
+        "bytes"
+        "fmt"
+        "go/format"
+        "io/fs"
+        "os"
+        "path/filepath"
+        "sort"
+        "strings"
+)
+
+var groups = []string{"collector", "parser", "dispatcher", "sink"}
+
+func modulePath() (string, string, error) <span class="cov0" title="0">{
+        // search upward for go.mod so generator works when run from a subdirectory
+        dir, err := os.Getwd()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", "", err
+        }</span>
+
+        <span class="cov0" title="0">for </span><span class="cov0" title="0">{
+                modPath := filepath.Join(dir, "go.mod")
+                if _, statErr := os.Stat(modPath); statErr == nil </span><span class="cov0" title="0">{
+                        b, err := os.ReadFile(modPath)
+                        if err != nil </span><span class="cov0" title="0">{
+                                return "", "", err
+                        }</span>
+                        <span class="cov0" title="0">for _, line := range strings.Split(string(b), "\n") </span><span class="cov0" title="0">{
+                                if strings.HasPrefix(strings.TrimSpace(line), "module ") </span><span class="cov0" title="0">{
+                                        return strings.TrimSpace(strings.TrimPrefix(line, "module ")), dir, nil
+                                }</span>
+                        }
+                        <span class="cov0" title="0">return "", "", fmt.Errorf("module line not found in %s", modPath)</span>
+                }
+
+                <span class="cov0" title="0">parent := filepath.Dir(dir)
+                if parent == dir </span><span class="cov0" title="0">{
+                        break</span>
+                }
+                <span class="cov0" title="0">dir = parent</span>
+        }
+
+        <span class="cov0" title="0">return "", "", fmt.Errorf("go.mod not found in any parent directory")</span>
+}
+
+func main() <span class="cov0" title="0">{
+        mod, base, err := modulePath()
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintln(os.Stderr, err)
+                os.Exit(2)
+        }</span>
+
+        <span class="cov0" title="0">var imports []string
+        for _, g := range groups </span><span class="cov0" title="0">{
+                dir := filepath.Join(base, "pkg", g)
+                ents, _ := os.ReadDir(dir)
+                for _, e := range ents </span><span class="cov0" title="0">{
+                        if !e.IsDir() || strings.HasPrefix(e.Name(), ".") || strings.HasPrefix(e.Name(), "_") </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">p := filepath.Join(dir, e.Name())
+                        hasGo := false
+                        _ = filepath.WalkDir(p, func(path string, d fs.DirEntry, walkErr error) error </span><span class="cov0" title="0">{
+                                if walkErr != nil || d.IsDir() </span><span class="cov0" title="0">{
+                                        return nil
+                                }</span>
+                                <span class="cov0" title="0">if strings.HasSuffix(d.Name(), ".go") </span><span class="cov0" title="0">{
+                                        hasGo = true
+                                        return fs.SkipDir
+                                }</span>
+                                <span class="cov0" title="0">return nil</span>
+                        })
+                        <span class="cov0" title="0">if hasGo </span><span class="cov0" title="0">{
+                                imports = append(imports, fmt.Sprintf("_ \"%s/pkg/%s/%s\"", mod, g, e.Name()))
+                        }</span>
+                }
+        }
+
+        <span class="cov0" title="0">sort.Strings(imports)
+
+        var buf bytes.Buffer
+        fmt.Fprintln(&amp;buf, "package modules")
+        fmt.Fprintln(&amp;buf)
+        fmt.Fprintln(&amp;buf, "//go:generate go run ../../tools/genmodules")
+        fmt.Fprintln(&amp;buf, "// Code generated by tools/genmodules; DO NOT EDIT.")
+        fmt.Fprintln(&amp;buf)
+        fmt.Fprintln(&amp;buf, "import (")
+        for _, imp := range imports </span><span class="cov0" title="0">{
+                fmt.Fprintln(&amp;buf, "\t"+imp)
+        }</span>
+        <span class="cov0" title="0">fmt.Fprintln(&amp;buf, ")")
+
+        formatted, err := format.Source(buf.Bytes())
+        if err != nil </span><span class="cov0" title="0">{
+                // fallback to unformatted output
+                formatted = buf.Bytes()
+        }</span>
+
+        <span class="cov0" title="0">outPath := filepath.Join(base, "internal", "modules", "modules.go")
+        if err := os.WriteFile(outPath, formatted, 0644); err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintln(os.Stderr, err)
+                os.Exit(2)
+        }</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
